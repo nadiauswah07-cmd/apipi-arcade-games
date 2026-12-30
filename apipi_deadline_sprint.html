@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>APIPI Deadline Sprint</title>
+  <style>
+    :root {
+      --bg-outer: #141416;
+      --bg-card: #1e1f22;
+      --bg-panel: #18191c;
+      --bg-pill: #25272b;
+      --border: #2e3035;
+      --border-strong: #3b3e45;
+      --text-main: #f3f4f6;
+      --text-muted: #9a9ea8;
+      --text-dim: #62666e;
+      --amber: #f0b35e;
+      --amber-soft: rgba(240, 179, 94, 0.14);
+      --amber-border: rgba(240, 179, 94, 0.35);
+      --emerald: #4fd1a5;
+      --emerald-soft: rgba(79, 209, 165, 0.12);
+      --coral: #f26d6d;
+      --coral-soft: rgba(242, 109, 109, 0.15);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px 18px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.38);
+      position: relative;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 4px;
+      opacity: 0.92;
+    }
+
+    .title {
+      font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 4px 0 0;
+      line-height: 1.4;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .sprint-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+      background: #2c2f34;
+    }
+
+    .icon-btn.active {
+      color: var(--amber);
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    /* Controls Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      color: var(--text-main);
+    }
+
+    .pill-btn.active {
+      background: var(--bg-pill);
+      color: var(--text-main);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .pill-btn.duration.active,
+    .pill-btn.style-opt.active {
+      color: var(--amber);
+      box-shadow: inset 0 0 0 1px var(--amber-border);
+      background: var(--amber-soft);
+    }
+
+    /* Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      font-weight: 700;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .stat-value.amber { color: var(--amber); }
+    .stat-value.emerald { color: var(--emerald); }
+    .stat-value.coral { color: var(--coral); }
+
+    /* Typing Stage */
+    .stage-wrapper {
+      position: relative;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: text;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stage-wrapper.focused {
+      border-color: rgba(240, 179, 94, 0.45);
+      box-shadow: 0 0 0 3px rgba(240, 179, 94, 0.08);
+    }
+
+    .hidden-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      top: 0;
+      left: 0;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      pointer-events: none;
+      font-size: 16px; /* Prevents iOS auto-zoom */
+    }
+
+    .stage-viewport {
+      position: relative;
+      height: 158px;
+      padding: 20px 22px 24px;
+      overflow: hidden;
+    }
+
+    .text-flow {
+      font-family: var(--font-mono);
+      font-size: clamp(1.08rem, 2.15vw, 1.32rem);
+      line-height: 1.85;
+      color: var(--text-dim);
+      letter-spacing: 0.01em;
+      user-select: none;
+      -webkit-user-select: none;
+      word-spacing: 0.04em;
+      will-change: transform;
+      transition: transform 0.14s ease-out;
+      position: relative;
+    }
+
+    .ch {
+      position: relative;
+      border-radius: 3px;
+      transition: color 0.06s ease;
+    }
+
+    .ch.correct {
+      color: var(--text-main);
+    }
+
+    .ch.incorrect {
+      color: var(--coral);
+      background-color: var(--coral-soft);
+      border-radius: 3px;
+    }
+
+    .ch.incorrect.space-err {
+      background-color: rgba(242, 109, 109, 0.35);
+      border-bottom: 2px solid var(--coral);
+    }
+
+    .caret {
+      position: absolute;
+      width: 2.5px;
+      background-color: var(--amber);
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 3;
+      box-shadow: 0 0 8px rgba(240, 179, 94, 0.65);
+      transition: left 0.06s linear, top 0.06s linear;
+      animation: caretBlink 1s ease-in-out infinite;
+    }
+
+    .caret.solid {
+      animation: none;
+      opacity: 1;
+    }
+
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.2; }
+    }
+
+    .focus-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 20, 22, 0.42);
+      backdrop-filter: blur(2.5px);
+      -webkit-backdrop-filter: blur(2.5px);
+      z-index: 5;
+      opacity: 1;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .focus-overlay.hidden {
+      opacity: 0;
+    }
+
+    .focus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(30, 31, 34, 0.94);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .focus-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 6px var(--amber);
+    }
+
+    /* Progress bar along bottom edge */
+    .progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.04);
+      z-index: 6;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--amber), #f7cf8f);
+      transform-origin: left center;
+      transform: scaleX(1);
+      transition: transform 0.1s linear;
+    }
+
+    /* Below Stage Bar */
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .source-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .source-tag::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--amber);
+      opacity: 0.75;
+      flex-shrink: 0;
+    }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .shortcut-hint {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+      margin-right: 4px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-pill);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #2e3137;
+      border-color: var(--border-strong);
+    }
+
+    .btn.primary {
+      background: var(--amber);
+      color: #141416;
+      border-color: var(--amber);
+    }
+
+    .btn.primary:hover {
+      background: #f5c176;
+      border-color: #f5c176;
+    }
+
+    .btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* Results Overlay */
+    .results-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .results-panel.show {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .results-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tier-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tier-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(79, 209, 165, 0.35);
+      letter-spacing: 0.02em;
+    }
+
+    .new-best-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #141416;
+      display: none;
+    }
+
+    .new-best-badge.show {
+      display: inline-block;
+    }
+
+    .results-mode {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .res-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .res-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .res-val {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .res-val.amber { color: var(--amber); }
+    .res-val.emerald { color: var(--emerald); }
+
+    .res-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* Sparkline */
+    .spark-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px 8px;
+    }
+
+    .spark-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .spark-svg {
+      width: 100%;
+      height: 76px;
+      display: block;
+    }
+
+    .keys-watch {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .key-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--coral);
+      background: var(--coral-soft);
+      border: 1px solid rgba(242, 109, 109, 0.3);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .spotless {
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .results-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      html, body { padding: 10px; }
+      .app { padding: 15px 14px 14px; }
+      .stats-row, .results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .stage-viewport {
+        height: 146px;
+        padding: 16px 14px 20px;
+      }
+      .shortcut-hint { display: none; }
+      .stage-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .action-bar { width: 100%; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" role="application" aria-label="APIPI Deadline Sprint Typing Game">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <div class="eyebrow">APIPI SPEED TYPING</div>
+        <h1 class="title">APIPI Deadline Sprint</h1>
+        <p class="subtitle">Warm up before essays &amp; weekly speeches. Beat the clock.</p>
+      </div>
+      <div class="header-actions">
+        <span class="sprint-badge" id="sprintBadge">SPRINT 01</span>
+        <button class="icon-btn" id="soundToggle" type="button" title="Toggle mechanical click sound" aria-label="Toggle sound" aria-pressed="false">
+          <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg id="soundIconOn" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Controls Toolbar -->
+    <div class="toolbar" role="toolbar" aria-label="Typing sprint settings">
+      <div class="pill-group" id="modeGroup" role="group" aria-label="Mode">
+        <button class="pill-btn active" type="button" data-mode="classics">Classics</button>
+        <button class="pill-btn" type="button" data-mode="twisters">Tongue Twisters</button>
+        <button class="pill-btn" type="button" data-mode="essay">Essay Sprint</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div class="pill-group" id="durationGroup" role="group" aria-label="Duration">
+          <button class="pill-btn duration" type="button" data-duration="15">15s</button>
+          <button class="pill-btn duration active" type="button" data-duration="30">30s</button>
+          <button class="pill-btn duration" type="button" data-duration="60">60s</button>
+        </div>
+        <div class="pill-group" id="styleGroup" role="group" aria-label="Typing style">
+          <button class="pill-btn style-opt active" type="button" data-style="strict">Strict</button>
+          <button class="pill-btn style-opt" type="button" data-style="flow">Flow</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <section class="stats-row" aria-label="Live statistics">
+      <div class="stat-card">
+        <span class="stat-label">Time</span>
+        <span class="stat-value amber" id="statTime">30s</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">WPM</span>
+        <span class="stat-value" id="statWpm">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Accuracy</span>
+        <span class="stat-value emerald" id="statAcc">100%</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Best</span>
+        <span class="stat-value" id="statBest">—</span>
+      </div>
+    </section>
+
+    <!-- Typing Stage -->
+    <section class="stage-wrapper" id="stageWrapper" aria-label="Typing area">
+      <input
+        id="hiddenInput"
+        class="hidden-input"
+        type="text"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        inputmode="text"
+        aria-label="Type the displayed passage here"
+      />
+      <div class="stage-viewport" id="stageViewport">
+        <div class="text-flow" id="textFlow"></div>
+        <div class="caret" id="caret"></div>
+      </div>
+      <div class="focus-overlay" id="focusOverlay">
+        <div class="focus-pill">
+          <span class="focus-dot"></span>
+          Click or tap to focus
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <!-- Results Panel (shown when sprint ends) -->
+    <section class="results-panel" id="resultsPanel" aria-label="Sprint results">
+      <div class="results-top">
+        <div class="tier-wrap">
+          <span class="tier-badge" id="tierBadge">Steady Writer</span>
+          <span class="new-best-badge" id="newBestBadge">NEW BEST!</span>
+        </div>
+        <span class="results-mode" id="resultsModeLabel">Classics • 30s • Strict</span>
+      </div>
+
+      <div class="results-grid">
+        <div class="res-box">
+          <div class="res-label">Net WPM</div>
+          <div class="res-val amber" id="resNetWpm">0</div>
+          <div class="res-sub" id="resTierHint">final speed</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">Raw WPM</div>
+          <div class="res-val" id="resRawWpm">0</div>
+          <div class="res-sub">total pace</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">Accuracy</div>
+          <div class="res-val emerald" id="resAcc">100%</div>
+          <div class="res-sub">keystrokes</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">Characters</div>
+          <div class="res-val" id="resChars" style="font-size:1.15rem; padding-top:4px;">0 / 0</div>
+          <div class="res-sub">correct / errors</div>
+        </div>
+      </div>
+
+      <div class="spark-card">
+        <div class="spark-header">
+          <span>WPM PACE TIMELINE</span>
+          <span id="sparkPeak">Peak: 0 WPM</span>
+        </div>
+        <svg class="spark-svg" id="sparkSvg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-label="WPM Sparkline Chart"></svg>
+      </div>
+
+      <div class="keys-watch" id="keysWatch">
+        <span>Keys to Watch:</span>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn" id="btnCopyScore" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copyBtnLabel">Copy Score</span>
+        </button>
+        <button class="btn" id="btnSprintAgain" type="button">Sprint Again</button>
+        <button class="btn primary" id="btnNextPassage" type="button">Next Passage</button>
+      </div>
+    </section>
+
+    <!-- Below Stage Footer -->
+    <footer class="stage-footer" id="stageFooter">
+      <div class="source-tag" id="sourceTag">Jane Austen - Pride and Prejudice</div>
+      <div class="action-bar">
+        <span class="shortcut-hint">Esc restart</span>
+        <button class="btn" id="btnRestart" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Restart
+        </button>
+        <button class="btn" id="btnNewText" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          New Text
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------
+         Content Banks (Clean ASCII)
+      ------------------------------ */
+      const CONTENT_BANKS = {
+        classics: [
+          { text: "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.", source: "Jane Austen - Pride and Prejudice" },
+          { text: "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity.", source: "Charles Dickens - A Tale of Two Cities" },
+          { text: "Once upon a midnight dreary, while I pondered, weak and weary, over many a quaint and curious volume of forgotten lore.", source: "Edgar Allan Poe - The Raven" },
+          { text: "Two roads diverged in a wood, and I took the one less traveled by, and that has made all the difference.", source: "Robert Frost - The Road Not Taken" },
+          { text: "Call me Ishmael. Some years ago, never mind how long precisely, having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world.", source: "Herman Melville - Moby-Dick" },
+          { text: "I am no bird; and no net ensnares me: I am a free human being with an independent will, which I now exert to leave you.", source: "Charlotte Bronte - Jane Eyre" },
+          { text: "Whatever our souls are made of, his and mine are the same.", source: "Emily Bronte - Wuthering Heights" },
+          { text: "To be, or not to be, that is the question: whether 'tis nobler in the mind to suffer the slings and arrows of outrageous fortune.", source: "William Shakespeare - Hamlet" },
+          { text: "Shall I compare thee to a summer's day? Thou art more lovely and more temperate. Rough winds do shake the darling buds of May.", source: "William Shakespeare - Sonnet 18" },
+          { text: "Beware; for I am fearless, and therefore powerful. Life, although it may only be an accumulation of anguish, is dear to me, and I will defend it.", source: "Mary Shelley - Frankenstein" },
+          { text: "Persons attempting to find a motive in this narrative will be prosecuted; persons attempting to find a moral in it will be banished.", source: "Mark Twain - Huckleberry Finn" },
+          { text: "So we beat on, boats against the current, borne back ceaselessly into the past.", source: "F. Scott Fitzgerald - The Great Gatsby" },
+          { text: "There is only one thing in the world worse than being talked about, and that is not being talked about.", source: "Oscar Wilde - The Picture of Dorian Gray" },
+          { text: "It was many and many a year ago, in a kingdom by the sea, that a maiden there lived whom you may know by the name of Annabel Lee.", source: "Edgar Allan Poe - Annabel Lee" }
+        ],
+        twisters: [
+          { text: "She sells seashells by the seashore. The shells she sells are surely seashells. So if she sells shells on the seashore, I am sure she sells seashore shells.", source: "Classic Speech Warm-up" },
+          { text: "Peter Piper picked a peck of pickled peppers. A peck of pickled peppers Peter Piper picked. If Peter Piper picked a peck of pickled peppers, where is the peck?", source: "Consonant Drill" },
+          { text: "How much wood would a woodchuck chuck if a woodchuck could chuck wood? He would chuck as much wood as a woodchuck could chuck.", source: "Rhythm Drill" },
+          { text: "Betty Botter bought some butter, but she said the butter's bitter; if I put it in my batter, it will make my batter bitter.", source: "Plosive Drill" },
+          { text: "Red lorry, yellow lorry, red lorry, yellow lorry. Unique New York, you know you need unique New York.", source: "Articulation Sprint" },
+          { text: "Six sleek swans swam swiftly southwards across seven sparkling silver streams while singing softly.", source: "Sibilance Warm-up" },
+          { text: "Whether the weather be fine, or whether the weather be not, whether the weather be cold, or whether the weather be hot, we will weather the weather.", source: "Speech Flow Drill" },
+          { text: "A proper copper coffee pot sits beside a sleek slate saucer on the sunny study shelf near the silver spoon.", source: "Crisp Diction Drill" },
+          { text: "Freshly fried flying fish swiftly flip from pan to plate. Nine nimble noblemen noticed nine neat notebooks.", source: "Alliteration Drill" },
+          { text: "Fuzzy Wuzzy was a bear. Fuzzy Wuzzy had no hair. Fuzzy Wuzzy wasn't fuzzy, was he?", source: "Quick Cadence Drill" }
+        ],
+        essay: [
+          { text: "A strong thesis statement never hides behind vague praise; it takes a defensible claim, frames the stakes, and invites careful debate.", source: "Essay Warm-up" },
+          { text: "Good translation carries more than literal equivalence. It transfers rhythm, cultural nuance, irony, and tone so the target reader feels the same pulse.", source: "Translation Note" },
+          { text: "Close reading rewards patience: one repeated metaphor, a sudden shift in register, or a reluctant silence can unlock the entire chapter.", source: "Close Reading Tip" },
+          { text: "Draft boldly before midnight, revise ruthlessly the next morning, and cut every sentence that sounds impressive yet says nothing new.", source: "Revision Strategy" },
+          { text: "Clear transitions work like invisible signposts, guiding the reader from textual evidence to sharper interpretation without abrupt leaps.", source: "Academic Style" },
+          { text: "Peer review transforms solitary writing into shared thinking. When classmates question your logic early, the final draft stands twice as tall.", source: "Seminar Mindset" },
+          { text: "Proper citation is quiet intellectual respect: it maps where your conversation begins and highlights what original insight you bring to the table.", source: "Citation Practice" },
+          { text: "Strong debate rebuttals stay calm and surgical. Identify the hidden premise, test it against a real example, and weigh the deeper impact.", source: "Speech Prep" },
+          { text: "Starting an outline ten minutes before the deadline builds panic; breaking a long paper into three small paragraphs builds momentum.", source: "Deadline Habit" },
+          { text: "Every convincing narrator knows what to leave unsaid. Gaps between action and dialogue turn flat summaries into memorable stories.", source: "Narrative Craft" }
+        ]
+      };
+
+      const MODE_LABELS = {
+        classics: "Classics",
+        twisters: "Tongue Twisters",
+        essay: "Essay Sprint"
+      };
+
+      /* -----------------------------
+         Safe Storage (Notion Iframe Safe)
+      ------------------------------ */
+      const memoryStore = {};
+      function storageGet(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+        }
+      }
+      function storageSet(key, val) {
+        try {
+          window.localStorage.setItem(key, String(val));
+        } catch (e) {
+          memoryStore[key] = String(val);
+        }
+      }
+
+      /* -----------------------------
+         Optional Web Audio (OFF by default)
+      ------------------------------ */
+      let soundEnabled = false;
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playClick(isError) {
+        if (!soundEnabled || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = isError ? "sawtooth" : "triangle";
+        osc.frequency.setValueAtTime(isError ? 170 : 520 + Math.random() * 70, now);
+        osc.frequency.exponentialRampToValueAtTime(isError ? 95 : 140, now + 0.032);
+        gain.gain.setValueAtTime(isError ? 0.045 : 0.032, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.042);
+      }
+
+      function playChime() {
+        if (!soundEnabled || !audioCtx) return;
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const now = audioCtx.currentTime + i * 0.085;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.055, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.42);
+        });
+      }
+
+      /* -----------------------------
+         DOM References
+      ------------------------------ */
+      const elSprintBadge = document.getElementById("sprintBadge");
+      const elSoundToggle = document.getElementById("soundToggle");
+      const elSoundIconOff = document.getElementById("soundIconOff");
+      const elSoundIconOn = document.getElementById("soundIconOn");
+
+      const elModeGroup = document.getElementById("modeGroup");
+      const elDurationGroup = document.getElementById("durationGroup");
+      const elStyleGroup = document.getElementById("styleGroup");
+
+      const elStatTime = document.getElementById("statTime");
+      const elStatWpm = document.getElementById("statWpm");
+      const elStatAcc = document.getElementById("statAcc");
+      const elStatBest = document.getElementById("statBest");
+
+      const elStageWrapper = document.getElementById("stageWrapper");
+      const elStageViewport = document.getElementById("stageViewport");
+      const elHiddenInput = document.getElementById("hiddenInput");
+      const elTextFlow = document.getElementById("textFlow");
+      const elCaret = document.getElementById("caret");
+      const elFocusOverlay = document.getElementById("focusOverlay");
+      const elProgressFill = document.getElementById("progressFill");
+      const elStageFooter = document.getElementById("stageFooter");
+      const elSourceTag = document.getElementById("sourceTag");
+
+      const elBtnRestart = document.getElementById("btnRestart");
+      const elBtnNewText = document.getElementById("btnNewText");
+
+      const elResultsPanel = document.getElementById("resultsPanel");
+      const elTierBadge = document.getElementById("tierBadge");
+      const elNewBestBadge = document.getElementById("newBestBadge");
+      const elResultsModeLabel = document.getElementById("resultsModeLabel");
+      const elResNetWpm = document.getElementById("resNetWpm");
+      const elResRawWpm = document.getElementById("resRawWpm");
+      const elResAcc = document.getElementById("resAcc");
+      const elResChars = document.getElementById("resChars");
+      const elSparkSvg = document.getElementById("sparkSvg");
+      const elSparkPeak = document.getElementById("sparkPeak");
+      const elKeysWatch = document.getElementById("keysWatch");
+      const elBtnCopyScore = document.getElementById("btnCopyScore");
+      const elCopyBtnLabel = document.getElementById("copyBtnLabel");
+      const elBtnSprintAgain = document.getElementById("btnSprintAgain");
+      const elBtnNextPassage = document.getElementById("btnNextPassage");
+
+      /* -----------------------------
+         Game State
+      ------------------------------ */
+      let state = {
+        mode: "classics",
+        duration: 30,
+        style: "strict",
+        sprintNumber: 1,
+        currentItem: null,
+        targetText: "",
+        charSpans: [],
+        typedValue: "",
+        started: false,
+        finished: false,
+        startTime: 0,
+        timerId: null,
+        sparkTimerId: null,
+        solidCaretTimer: null,
+        totalKeystrokes: 0,
+        totalErrors: 0,
+        mistypeCounts: {},
+        wpmSamples: [],
+        scrollOffset: 0,
+        lastScoreText: "",
+        tabPressed: false
+      };
+
+      function getBestKey() {
+        return `apipi_sprint_best_${state.mode}_${state.duration}`;
+      }
+
+      function getBestWpm() {
+        const val = parseInt(storageGet(getBestKey()) || "0", 10);
+        return Number.isFinite(val) && val > 0 ? val : 0;
+      }
+
+      function formatTextForStyle(text) {
+        if (state.style === "flow") {
+          return text
+            .toLowerCase()
+            .replace(/[.,;:'"!?-]/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
+        }
+        return text;
+      }
+
+      function pickRandomItem(mode, excludeText) {
+        const bank = CONTENT_BANKS[mode];
+        if (!bank || bank.length === 0) return { text: "", source: "" };
+        if (bank.length === 1) return bank[0];
+        let candidate;
+        let safety = 0;
+        do {
+          candidate = bank[Math.floor(Math.random() * bank.length)];
+          safety++;
+        } while (excludeText && candidate.text === excludeText && safety < 10);
+        return candidate;
+      }
+
+      function updateSprintBadge() {
+        const padded = String(state.sprintNumber).padStart(2, "0");
+        elSprintBadge.textContent = `SPRINT ${padded}`;
+      }
+
+      function updateBestDisplay() {
+        const best = getBestWpm();
+        elStatBest.textContent = best > 0 ? `${best}` : "—";
+      }
+
+      function clearTimers() {
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+        if (state.sparkTimerId) {
+          clearInterval(state.sparkTimerId);
+          state.sparkTimerId = null;
+        }
+        if (state.solidCaretTimer) {
+          clearTimeout(state.solidCaretTimer);
+          state.solidCaretTimer = null;
+        }
+      }
+
+      function renderAppendText(chunkStr) {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < chunkStr.length; i++) {
+          const span = document.createElement("span");
+          span.className = "ch";
+          span.textContent = chunkStr[i];
+          state.charSpans.push(span);
+          frag.appendChild(span);
+        }
+        elTextFlow.appendChild(frag);
+      }
+
+      function ensureEnoughText() {
+        const remaining = state.targetText.length - state.typedValue.length;
+        if (remaining < 90) {
+          const nextItem = pickRandomItem(state.mode, state.currentItem ? state.currentItem.text : null);
+          const extra = " " + formatTextForStyle(nextItem.text);
+          state.targetText += extra;
+          renderAppendText(extra);
+        }
+      }
+
+      function positionCaret() {
+        const idx = state.typedValue.length;
+        const targetSpan = state.charSpans[idx] || state.charSpans[state.charSpans.length - 1];
+        if (!targetSpan) return;
+
+        const left = targetSpan.offsetLeft;
+        const top = targetSpan.offsetTop;
+        const height = targetSpan.offsetHeight || 28;
+        const caretHeight = Math.round(height * 0.78);
+        const caretTop = top + Math.round((height - caretHeight) / 2);
+
+        const lineHeight = parseFloat(window.getComputedStyle(elTextFlow).lineHeight) || 38;
+        const lineIndex = Math.floor(top / (lineHeight * 0.92));
+
+        // Keep roughly the active line near line 1 (so 3-4 lines stay smoothly visible)
+        let desiredScroll = 0;
+        if (lineIndex >= 2) {
+          desiredScroll = (lineIndex - 1) * lineHeight;
+        }
+        state.scrollOffset = desiredScroll;
+        elTextFlow.style.transform = `translateY(-${desiredScroll}px)`;
+
+        // Account for viewport padding (20px top, 22px left on desktop)
+        const vpStyle = window.getComputedStyle(elStageViewport);
+        const padLeft = parseFloat(vpStyle.paddingLeft) || 22;
+        const padTop = parseFloat(vpStyle.paddingTop) || 20;
+
+        elCaret.style.height = `${caretHeight}px`;
+        elCaret.style.left = `${left + padLeft - 1}px`;
+        elCaret.style.top = `${caretTop + padTop - desiredScroll}px`;
+      }
+
+      function setCaretSolidBrief() {
+        elCaret.classList.add("solid");
+        if (state.solidCaretTimer) clearTimeout(state.solidCaretTimer);
+        state.solidCaretTimer = setTimeout(() => {
+          elCaret.classList.remove("solid");
+        }, 420);
+      }
+
+      function syncFocusOverlay() {
+        const isFocused = document.activeElement === elHiddenInput;
+        elStageWrapper.classList.toggle("focused", isFocused && !state.finished);
+        elFocusOverlay.classList.toggle("hidden", isFocused || state.started || state.finished);
+      }
+
+      function focusInput() {
+        if (state.finished) return;
+        try {
+          elHiddenInput.focus({ preventScroll: true });
+        } catch (e) {
+          elHiddenInput.focus();
+        }
+        syncFocusOverlay();
+      }
+
+      /* -----------------------------
+         Reset / Load Passage
+      ------------------------------ */
+      function loadRun(newPassage, incrementSprint) {
+        clearTimers();
+        if (incrementSprint) {
+          state.sprintNumber += 1;
+        }
+        updateSprintBadge();
+
+        if (newPassage || !state.currentItem) {
+          state.currentItem = pickRandomItem(state.mode, state.currentItem ? state.currentItem.text : null);
+        }
+
+        state.targetText = formatTextForStyle(state.currentItem.text);
+        state.typedValue = "";
+        state.charSpans = [];
+        state.started = false;
+        state.finished = false;
+        state.startTime = 0;
+        state.totalKeystrokes = 0;
+        state.totalErrors = 0;
+        state.mistypeCounts = {};
+        state.wpmSamples = [];
+        state.scrollOffset = 0;
+
+        elHiddenInput.value = "";
+        elTextFlow.innerHTML = "";
+        elTextFlow.style.transform = "translateY(0px)";
+        renderAppendText(state.targetText);
+
+        elSourceTag.textContent = state.currentItem.source;
+        elStatTime.textContent = `${state.duration}s`;
+        elStatWpm.textContent = "0";
+        elStatAcc.textContent = "100%";
+        elProgressFill.style.transform = "scaleX(1)";
+        updateBestDisplay();
+
+        elResultsPanel.classList.remove("show");
+        elStageWrapper.style.display = "block";
+        elStageFooter.style.display = "flex";
+        elCopyBtnLabel.textContent = "Copy Score";
+
+        // Position caret after layout settles
+        requestAnimationFrame(() => {
+          positionCaret();
+          syncFocusOverlay();
+        });
+      }
+
+      /* -----------------------------
+         Metrics & Timers
+      ------------------------------ */
+      function countCorrectAndIncorrect() {
+        let correct = 0;
+        let incorrect = 0;
+        const len = state.typedValue.length;
+        for (let i = 0; i < len; i++) {
+          if (state.typedValue[i] === state.targetText[i]) correct++;
+          else incorrect++;
+        }
+        return { correct, incorrect };
+      }
+
+      function calcStats(elapsedSec) {
+        const safeSec = Math.max(elapsedSec, 0.2);
+        const mins = safeSec / 60;
+        const { correct } = countCorrectAndIncorrect();
+        const netWpm = Math.max(0, Math.round((correct / 5) / mins));
+        const rawWpm = Math.max(0, Math.round((state.totalKeystrokes / 5) / mins));
+        const acc = state.totalKeystrokes === 0
+          ? 100
+          : Math.max(0, Math.round(((state.totalKeystrokes - state.totalErrors) / state.totalKeystrokes) * 100));
+        return { netWpm, rawWpm, acc, correct };
+      }
+
+      function startTimer() {
+        if (state.started) return;
+        state.started = true;
+        state.startTime = performance.now();
+        syncFocusOverlay();
+
+        state.timerId = setInterval(() => {
+          const elapsed = (performance.now() - state.startTime) / 1000;
+          const remaining = Math.max(0, state.duration - elapsed);
+          elStatTime.textContent = `${Math.ceil(remaining)}s`;
+          elProgressFill.style.transform = `scaleX(${Math.max(0, remaining / state.duration)})`;
+
+          const { netWpm, acc } = calcStats(elapsed);
+          elStatWpm.textContent = `${netWpm}`;
+          elStatAcc.textContent = `${acc}%`;
+
+          if (remaining <= 0) {
+            finishRun();
+          }
+        }, 80);
+
+        state.sparkTimerId = setInterval(() => {
+          const elapsed = (performance.now() - state.startTime) / 1000;
+          const { netWpm } = calcStats(elapsed);
+          state.wpmSamples.push(netWpm);
+        }, 1000);
+      }
+
+      function getTier(wpm) {
+        if (wpm < 35) return "Warming Up";
+        if (wpm < 55) return "Steady Writer";
+        if (wpm < 75) return "Sharp Essayist";
+        if (wpm < 95) return "Deadline Crusher";
+        return "Literary Speedrunner";
+      }
+
+      function renderSparkline(samples) {
+        const w = 600;
+        const h = 80;
+        const padX = 6;
+        const padY = 10;
+        const data = samples.length >= 2 ? samples : [0, samples[0] || 0];
+        const maxVal = Math.max(20, ...data);
+        elSparkPeak.textContent = `Peak: ${Math.max(...data)} WPM`;
+
+        const pts = data.map((v, i) => {
+          const x = padX + (i / (data.length - 1)) * (w - padX * 2);
+          const y = h - padY - (v / maxVal) * (h - padY * 2);
+          return [x, y];
+        });
+
+        const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+        const areaPath = `${linePath} L${pts[pts.length - 1][0].toFixed(1)},${h} L${pts[0][0].toFixed(1)},${h} Z`;
+
+        elSparkSvg.innerHTML = `
+          <defs>
+            <linearGradient id="amberFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f0b35e" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#f0b35e" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="${h - padY}" x2="${w}" y2="${h - padY}" stroke="#2e3035" stroke-width="1" stroke-dasharray="3 4" />
+          <path d="${areaPath}" fill="url(#amberFill)" />
+          <path d="${linePath}" fill="none" stroke="#f0b35e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        `;
+      }
+
+      function finishRun() {
+        if (state.finished) return;
+        state.finished = true;
+        clearTimers();
+        elHiddenInput.blur();
+
+        const { netWpm, rawWpm, acc, correct } = calcStats(state.duration);
+        state.wpmSamples.push(netWpm);
+
+        const prevBest = getBestWpm();
+        const isNewBest = netWpm > prevBest && netWpm > 0;
+        if (isNewBest) {
+          storageSet(getBestKey(), netWpm);
+        }
+        updateBestDisplay();
+
+        const tier = getTier(netWpm);
+        elTierBadge.textContent = tier;
+        elNewBestBadge.classList.toggle("show", isNewBest);
+        elResultsModeLabel.textContent = `${MODE_LABELS[state.mode]} • ${state.duration}s • ${state.style === "strict" ? "Strict" : "Flow"}`;
+
+        elResNetWpm.textContent = `${netWpm}`;
+        elResRawWpm.textContent = `${rawWpm}`;
+        elResAcc.textContent = `${acc}%`;
+        elResChars.textContent = `${correct} / ${state.totalErrors}`;
+
+        renderSparkline(state.wpmSamples);
+
+        // Keys to watch
+        const entries = Object.entries(state.mistypeCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+        if (entries.length === 0) {
+          elKeysWatch.innerHTML = `<span class="spotless">Zero typos - spotless run!</span>`;
+        } else {
+          const chips = entries.map(([ch, count]) => {
+            const label = ch === " " ? "SPACE" : ch;
+            return `<span class="key-chip">${escapeHtml(label)} ×${count}</span>`;
+          }).join("");
+          elKeysWatch.innerHTML = `<span>Keys to Watch:</span> ${chips}`;
+        }
+
+        state.lastScoreText = `APIPI Deadline Sprint | ${MODE_LABELS[state.mode]} (${state.duration}s) | ${netWpm} WPM | ${acc}% Acc - ${tier}`;
+
+        elStageWrapper.style.display = "none";
+        elStageFooter.style.display = "none";
+        elResultsPanel.classList.add("show");
+        playChime();
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, (m) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      /* -----------------------------
+         Robust Input Handling (Desktop + Mobile/Tablet)
+      ------------------------------ */
+      function handleInput() {
+        if (state.finished) {
+          elHiddenInput.value = "";
+          return;
+        }
+
+        const newVal = elHiddenInput.value;
+        const oldVal = state.typedValue;
+
+        // If user just typed forward
+        if (newVal.length > oldVal.length) {
+          if (!state.started) {
+            startTimer();
+          }
+          for (let i = oldVal.length; i < newVal.length; i++) {
+            const expected = state.targetText[i];
+            const typed = newVal[i];
+            state.totalKeystrokes++;
+            if (typed !== expected) {
+              state.totalErrors++;
+              const keyLabel = expected || typed;
+              state.mistypeCounts[keyLabel] = (state.mistypeCounts[keyLabel] || 0) + 1;
+              playClick(true);
+            } else {
+              playClick(false);
+            }
+          }
+        } else if (newVal.length < oldVal.length) {
+          // Backspace: un-mark removed character spans
+          for (let i = newVal.length; i < oldVal.length; i++) {
+            const span = state.charSpans[i];
+            if (span) {
+              span.className = "ch";
+            }
+          }
+        }
+
+        state.typedValue = newVal;
+
+        // Update newly typed spans
+        for (let i = 0; i < state.typedValue.length; i++) {
+          const span = state.charSpans[i];
+          if (!span) break;
+          const expected = state.targetText[i];
+          if (state.typedValue[i] === expected) {
+            span.className = "ch correct";
+          } else {
+            span.className = expected === " " ? "ch incorrect space-err" : "ch incorrect";
+          }
+        }
+
+        ensureEnoughText();
+        setCaretSolidBrief();
+        positionCaret();
+      }
+
+      /* -----------------------------
+         Clipboard Helper (Iframe-Safe)
+      ------------------------------ */
+      function copyScoreText() {
+        const text = state.lastScoreText;
+        if (!text) return;
+
+        const onCopied = () => {
+          elCopyBtnLabel.textContent = "Copied!";
+          setTimeout(() => { elCopyBtnLabel.textContent = "Copy Score"; }, 1800);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onCopied).catch(() => fallbackCopy(text, onCopied));
+        } else {
+          fallbackCopy(text, onCopied);
+        }
+      }
+
+      function fallbackCopy(text, callback) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          callback();
+        } catch (e) {
+          elCopyBtnLabel.textContent = "Copy Failed";
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* -----------------------------
+         Event Listeners
+      ------------------------------ */
+      elStageWrapper.addEventListener("click", focusInput);
+      elStageWrapper.addEventListener("touchend", () => {
+        focusInput();
+      }, { passive: true });
+
+      elHiddenInput.addEventListener("focus", syncFocusOverlay);
+      elHiddenInput.addEventListener("blur", syncFocusOverlay);
+      elHiddenInput.addEventListener("input", handleInput);
+
+      // Mode buttons
+      elModeGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".pill-btn");
+        if (!btn) return;
+        const mode = btn.dataset.mode;
+        if (mode === state.mode) return;
+        state.mode = mode;
+        elModeGroup.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+        loadRun(true, false);
+        focusInput();
+      });
+
+      // Duration buttons
+      elDurationGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".pill-btn");
+        if (!btn) return;
+        const dur = parseInt(btn.dataset.duration, 10);
+        if (dur === state.duration) return;
+        state.duration = dur;
+        elDurationGroup.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+        loadRun(false, false);
+        focusInput();
+      });
+
+      // Style buttons (Strict / Flow)
+      elStyleGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".pill-btn");
+        if (!btn) return;
+        const style = btn.dataset.style;
+        if (style === state.style) return;
+        state.style = style;
+        elStyleGroup.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+        loadRun(false, false);
+        focusInput();
+      });
+
+      // Sound toggle
+      elSoundToggle.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        if (soundEnabled) ensureAudio();
+        elSoundToggle.classList.toggle("active", soundEnabled);
+        elSoundToggle.setAttribute("aria-pressed", String(soundEnabled));
+        elSoundIconOff.style.display = soundEnabled ? "none" : "block";
+        elSoundIconOn.style.display = soundEnabled ? "block" : "none";
+      });
+
+      // Footer & Results Buttons
+      elBtnRestart.addEventListener("click", () => {
+        loadRun(false, state.started);
+        focusInput();
+      });
+      elBtnNewText.addEventListener("click", () => {
+        loadRun(true, state.started);
+        focusInput();
+      });
+      elBtnSprintAgain.addEventListener("click", () => {
+        loadRun(false, true);
+        focusInput();
+      });
+      elBtnNextPassage.addEventListener("click", () => {
+        loadRun(true, true);
+        focusInput();
+      });
+      elBtnCopyScore.addEventListener("click", copyScoreText);
+
+      // Keyboard Shortcuts: Esc (restart), Ctrl+Enter / Tab+Enter (new text)
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          loadRun(false, state.started && !state.finished);
+          focusInput();
+          return;
+        }
+        if (e.key === "Tab") {
+          state.tabPressed = true;
+          return;
+        }
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey || state.tabPressed)) {
+          e.preventDefault();
+          state.tabPressed = false;
+          loadRun(true, state.started && !state.finished);
+          focusInput();
+        }
+      });
+
+      window.addEventListener("keyup", (e) => {
+        if (e.key === "Tab") state.tabPressed = false;
+      });
+
+      window.addEventListener("resize", () => {
+        if (!state.finished) positionCaret();
+      });
+
+      /* -----------------------------
+         Boot
+      ------------------------------ */
+      loadRun(true, false);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APIPI Blackout Poetry Studio</title>
+  <style>
+    /* =====================================================================
+       APIPI Blackout Poetry Studio — Dark Notion-Native Shell & Design Tokens
+       Pure system font stacks, zero external dependencies, iframe-safe.
+    ===================================================================== */
+    :root {
+      --bg-app: #191919;
+      --bg-panel: #202020;
+      --bg-elevated: #262626;
+      --bg-hover: #2d2d2d;
+      --border: #2f2f2f;
+      --border-strong: #3f3f3f;
+      --text-primary: #ebebeb;
+      --text-secondary: #9b9b9b;
+      --text-dim: #6f6f6f;
+      --accent: #d4a359;
+      --accent-soft: rgba(212, 163, 89, 0.14);
+      --accent-border: rgba(212, 163, 89, 0.38);
+      --danger: #e06c75;
+      --success: #5fb88a;
+
+      /* Pure system font stacks */
+      --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, "Times New Roman", serif;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.36);
+
+      /* Active Paper & Ink Theme (defaults to Parchment) */
+      --paper-bg: #f4efe6;
+      --paper-text: #1f1c18;
+      --paper-muted: rgba(31, 28, 24, 0.34);
+      --paper-ink: #121212;
+      --paper-ink-mist: rgba(18, 18, 18, 0.80);
+      --paper-ink-hatch-a: #121212;
+      --paper-ink-hatch-b: #2b2926;
+      --paper-kept-bg: rgba(212, 163, 89, 0.28);
+      --paper-kept-ring: rgba(180, 128, 48, 0.52);
+      --paper-thread: rgba(168, 114, 34, 0.65);
+      --paper-border: rgba(31, 28, 24, 0.14);
+      --paper-meta: rgba(31, 28, 24, 0.58);
+      --paper-grain: rgba(31, 28, 24, 0.035);
+    }
+
+    /* Paper Theme Swatches */
+    [data-paper="parchment"] {
+      --paper-bg: #f4efe6;
+      --paper-text: #1f1c18;
+      --paper-muted: rgba(31, 28, 24, 0.35);
+      --paper-ink: #121212;
+      --paper-ink-mist: rgba(18, 18, 18, 0.78);
+      --paper-ink-hatch-a: #121212;
+      --paper-ink-hatch-b: #2e2a25;
+      --paper-kept-bg: rgba(212, 163, 89, 0.28);
+      --paper-kept-ring: rgba(176, 124, 44, 0.52);
+      --paper-thread: rgba(168, 114, 34, 0.7);
+      --paper-border: rgba(31, 28, 24, 0.14);
+      --paper-meta: rgba(31, 28, 24, 0.58);
+      --paper-grain: rgba(31, 28, 24, 0.035);
+    }
+
+    [data-paper="ivory"] {
+      --paper-bg: #fbfaf7;
+      --paper-text: #18181b;
+      --paper-muted: rgba(24, 24, 27, 0.33);
+      --paper-ink: #111827;
+      --paper-ink-mist: rgba(17, 24, 39, 0.76);
+      --paper-ink-hatch-a: #111827;
+      --paper-ink-hatch-b: #2a3448;
+      --paper-kept-bg: rgba(59, 130, 246, 0.16);
+      --paper-kept-ring: rgba(37, 99, 235, 0.45);
+      --paper-thread: rgba(37, 99, 235, 0.6);
+      --paper-border: rgba(24, 24, 27, 0.12);
+      --paper-meta: rgba(24, 24, 27, 0.56);
+      --paper-grain: rgba(24, 24, 27, 0.025);
+    }
+
+    [data-paper="midnight"] {
+      --paper-bg: #1b1c20;
+      --paper-text: #e6e2d8;
+      --paper-muted: rgba(230, 226, 216, 0.30);
+      --paper-ink: #050507;
+      --paper-ink-mist: rgba(5, 5, 7, 0.84);
+      --paper-ink-hatch-a: #050507;
+      --paper-ink-hatch-b: #161820;
+      --paper-kept-bg: rgba(212, 163, 89, 0.20);
+      --paper-kept-ring: rgba(212, 163, 89, 0.62);
+      --paper-thread: rgba(212, 163, 89, 0.72);
+      --paper-border: rgba(230, 226, 216, 0.12);
+      --paper-meta: rgba(230, 226, 216, 0.55);
+      --paper-grain: rgba(255, 255, 255, 0.02);
+    }
+
+    [data-paper="moss"] {
+      --paper-bg: #e8ece4;
+      --paper-text: #1c2620;
+      --paper-muted: rgba(28, 38, 32, 0.34);
+      --paper-ink: #15211a;
+      --paper-ink-mist: rgba(21, 33, 26, 0.80);
+      --paper-ink-hatch-a: #15211a;
+      --paper-ink-hatch-b: #293c31;
+      --paper-kept-bg: rgba(114, 148, 120, 0.24);
+      --paper-kept-ring: rgba(66, 102, 74, 0.50);
+      --paper-thread: rgba(54, 92, 63, 0.68);
+      --paper-border: rgba(28, 38, 32, 0.14);
+      --paper-meta: rgba(28, 38, 32, 0.56);
+      --paper-grain: rgba(28, 38, 32, 0.032);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: 16px 14px 28px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ---------------- Header ---------------- */
+    .header {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .badge-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .app-subtitle {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* ---------------- Buttons & Inputs ---------------- */
+    button, select, input, textarea {
+      font-family: var(--font-sans);
+      color: inherit;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 11px;
+      min-height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn:focus-visible,
+    .swatch:focus-visible,
+    .select-input:focus-visible,
+    .text-input:focus-visible,
+    .word:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: rgba(212, 163, 89, 0.22);
+      border-color: rgba(212, 163, 89, 0.58);
+    }
+
+    .btn-solid {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #161410;
+      font-weight: 600;
+    }
+
+    .btn-solid:hover:not(:disabled) {
+      background: #e0b068;
+      border-color: #e0b068;
+    }
+
+    .btn-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-icon {
+      padding: 6px 8px;
+      min-width: 32px;
+    }
+
+    .count-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    .btn-active .count-pill {
+      background: rgba(212, 163, 89, 0.25);
+      color: var(--accent);
+    }
+
+    @keyframes subtlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 163, 89, 0.0); }
+      50% { box-shadow: 0 0 0 4px rgba(212, 163, 89, 0.22); }
+    }
+
+    .pulse-hint {
+      animation: subtlePulse 2.4s ease-in-out infinite;
+    }
+
+    .icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* ---------------- Passage & Studio Controls Bar ---------------- */
+    .toolbar-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-right: 2px;
+    }
+
+    .select-input {
+      appearance: none;
+      background: var(--bg-elevated) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239b9b9b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 9px center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 28px 6px 10px;
+      min-height: 32px;
+      max-width: 100%;
+      cursor: pointer;
+    }
+
+    .select-input:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Segmented control for Draft / Blackout */
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .seg-btn.active.is-blackout {
+      background: var(--accent);
+      color: #161410;
+      font-weight: 600;
+    }
+
+    /* Paper swatches */
+    .swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid var(--border-strong);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, border-color 0.14s ease;
+      position: relative;
+    }
+
+    .swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .swatch.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 163, 89, 0.28);
+    }
+
+    /* ---------------- Main Workspace Grid ---------------- */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (min-width: 820px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1.38fr) minmax(290px, 0.88fr);
+      }
+    }
+
+    /* ---------------- Book Page Panel ---------------- */
+    .page-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      padding: 0 2px;
+    }
+
+    .hint-bar strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .shortcut-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    .paper-stage {
+      position: relative;
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(var(--paper-grain) 1px, transparent 0),
+        radial-gradient(var(--paper-grain) 1px, transparent 0);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      color: var(--paper-text);
+      border: 1px solid var(--paper-border);
+      border-radius: var(--radius-md);
+      padding: 24px 26px 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      overflow: hidden;
+    }
+
+    .paper-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--paper-border);
+      font-family: var(--font-serif);
+      color: var(--paper-meta);
+    }
+
+    .paper-book-title {
+      font-size: 12px;
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+
+    .paper-book-author {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    .paper-body-wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* SVG thread overlay behind/over kept words */
+    .thread-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .paper-text {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-serif);
+      font-size: clamp(16.5px, 2.25vw, 19.5px);
+      line-height: 2.02;
+      letter-spacing: 0.005em;
+      word-spacing: 0.05em;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .paper-line {
+      display: block;
+    }
+
+    .paper-line.stanza-gap {
+      height: 14px;
+    }
+
+    /* Clickable word token */
+    .word {
+      position: relative;
+      display: inline-block;
+      padding: 0px 3px;
+      margin: 0 0.5px;
+      border-radius: 3px;
+      cursor: pointer;
+      color: var(--paper-text);
+      transition:
+        color 0.18s ease,
+        background-color 0.18s ease,
+        opacity 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.09s ease;
+    }
+
+    /* Non-clickable separator (em-dash / lone punctuation) */
+    .sep {
+      display: inline-block;
+      padding: 0 1px;
+      color: var(--paper-muted);
+      transition: color 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    /* DRAFT MODE */
+    .paper-stage.mode-draft .word:not(.kept) {
+      opacity: 0.42;
+    }
+
+    .paper-stage.mode-draft .word:not(.kept):hover {
+      opacity: 0.88;
+      background-color: rgba(128, 128, 128, 0.12);
+    }
+
+    .paper-stage.mode-draft .sep {
+      opacity: 0.38;
+    }
+
+    /* KEPT WORD (both modes) */
+    .word.kept {
+      opacity: 1 !important;
+      color: var(--paper-text) !important;
+      background-color: var(--paper-kept-bg);
+      box-shadow: inset 0 -1.5px 0 var(--paper-kept-ring);
+      font-weight: 500;
+      z-index: 3;
+    }
+
+    .paper-stage.mode-blackout .word.kept {
+      box-shadow: inset 0 0 0 1px var(--paper-kept-ring), 0 1px 4px rgba(0, 0, 0, 0.16);
+    }
+
+    /* BLACKOUT PREVIEW MODE */
+    .paper-stage.mode-blackout .word:not(.kept),
+    .paper-stage.mode-blackout .sep {
+      color: transparent !important;
+      opacity: 1;
+      border-radius: 2px;
+      text-shadow: none;
+    }
+
+    /* Marker style: Solid Ink */
+    .paper-stage.mode-blackout.marker-solid .word:not(.kept),
+    .paper-stage.mode-blackout.marker-solid .sep {
+      background-color: var(--paper-ink);
+      box-shadow: 2px 0 0 var(--paper-ink), -2px 0 0 var(--paper-ink);
+    }
+
+    /* Subtle organic variety for marker blocks */
+    .paper-stage.mode-blackout.marker-solid .word:not(.kept):nth-child(3n) {
+      border-radius: 3px 2px 4px 2px;
+      transform: translateY(-0.5px);
+    }
+    .paper-stage.mode-blackout.marker-solid .word:not(.kept):nth-child(5n) {
+      border-radius: 2px 4px 2px 3px;
+      transform: translateY(0.5px);
+    }
+
+    /* Marker style: Crosshatch */
+    .paper-stage.mode-blackout.marker-crosshatch .word:not(.kept),
+    .paper-stage.mode-blackout.marker-crosshatch .sep {
+      background-color: var(--paper-ink-hatch-a);
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          var(--paper-ink-hatch-a) 0px,
+          var(--paper-ink-hatch-a) 3px,
+          var(--paper-ink-hatch-b) 3px,
+          var(--paper-ink-hatch-b) 5px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          transparent 0px,
+          transparent 4px,
+          rgba(255, 255, 255, 0.05) 4px,
+          rgba(255, 255, 255, 0.05) 5px
+        );
+      box-shadow: 1.5px 0 0 var(--paper-ink-hatch-a), -1.5px 0 0 var(--paper-ink-hatch-a);
+    }
+
+    /* Marker style: Redaction Mist */
+    .paper-stage.mode-blackout.marker-mist .word:not(.kept),
+    .paper-stage.mode-blackout.marker-mist .sep {
+      background-color: var(--paper-ink-mist);
+      color: rgba(128, 128, 128, 0.06) !important;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+      border-radius: 4px;
+    }
+
+    .paper-stage.mode-blackout .word:not(.kept):hover {
+      opacity: 0.72;
+    }
+
+    .paper-footer {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--paper-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--paper-meta);
+      letter-spacing: 0.04em;
+    }
+
+    /* ---------------- Extracted Poem Studio Panel ---------------- */
+    .studio-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .studio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .studio-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .milestone-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .meta-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .meta-badge.milestone {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .input-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .text-input,
+    .textarea-input {
+      width: 100%;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      transition: border-color 0.14s ease;
+    }
+
+    .text-input::placeholder,
+    .textarea-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .text-input:hover,
+    .textarea-input:hover {
+      border-color: var(--border-strong);
+    }
+
+    .poem-preview-box {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 15px 14px;
+      min-height: 124px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .poem-preview-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .poem-preview-text {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .poem-empty {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    .poem-attribution {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .poem-sig {
+      font-style: normal;
+      color: var(--text-primary);
+      font-size: 11.5px;
+    }
+
+    /* Interactive line-break chip composer */
+    .composer-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .composer-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chip-stream {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 2px;
+      line-height: 1.6;
+    }
+
+    .poem-chip {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+
+    .break-toggle {
+      appearance: none;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1;
+      padding: 3px 4px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .break-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .break-toggle.active {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #161410;
+      font-weight: 700;
+    }
+
+    .chip-break-nl {
+      flex-basis: 100%;
+      height: 0;
+    }
+
+    .export-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .export-grid .span-2 {
+      grid-column: span 2;
+    }
+
+    /* ---------------- Modals & Drawers ---------------- */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .overlay.open {
+      display: flex;
+      animation: fadeIn 0.15s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .draft-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .draft-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .draft-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .draft-name {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .draft-excerpt {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 12px;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .draft-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    .draft-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .preview-img-wrap {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .preview-img-wrap img {
+      max-width: 100%;
+      max-height: 60vh;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    /* ---------------- Toast ---------------- */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-border);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive tweaks for narrow embeds */
+    @media (max-width: 560px) {
+      body { padding: 10px 8px 22px; }
+      .header { padding: 12px 13px; }
+      .paper-stage { padding: 18px 16px 16px; }
+      .shortcut-hint { display: none; }
+      .export-grid { grid-template-columns: 1fr; }
+      .export-grid .span-2 { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+      <div class="header-left">
+        <span class="badge-eyebrow">APIPI Arcade &bull; Creative Studio</span>
+        <h1 class="app-title">Blackout Poetry Studio</h1>
+        <p class="app-subtitle">Tap words to keep them. Let the rest fade into ink.</p>
+      </div>
+      <div class="header-controls">
+        <button id="btnSound" class="btn btn-icon" type="button" aria-label="Toggle marker sound effects" title="Sound FX (off by default)">
+          <svg class="icon" id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg class="icon" id="soundIconOn" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+        <button id="btnOpenShelf" class="btn" type="button" aria-label="Open saved drafts shelf">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Shelf</span>
+          <span class="count-pill" id="shelfCount">0</span>
+        </button>
+        <button id="btnReset" class="btn btn-ghost" type="button" aria-label="Reset current blackout selections">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== TOOLBAR ==================== -->
+    <section class="toolbar-panel" aria-label="Studio Controls">
+      <!-- Row 1: Passage selection + Paper swatches -->
+      <div class="toolbar-row">
+        <div class="toolbar-group">
+          <span class="toolbar-label">Passage</span>
+          <select id="passageSelect" class="select-input" aria-label="Select classic passage"></select>
+          <button id="btnCustomText" class="btn" type="button">+ Paste Custom Text</button>
+        </div>
+
+        <div class="toolbar-group">
+          <span class="toolbar-label">Paper</span>
+          <div class="swatches" role="radiogroup" aria-label="Paper and ink theme">
+            <button type="button" class="swatch active" data-theme="parchment" title="Parchment" aria-label="Parchment theme" style="background:linear-gradient(135deg,#f4efe6 55%,#121212 55%);"></button>
+            <button type="button" class="swatch" data-theme="ivory" title="Archive Ivory" aria-label="Archive Ivory theme" style="background:linear-gradient(135deg,#fbfaf7 55%,#111827 55%);"></button>
+            <button type="button" class="swatch" data-theme="midnight" title="Midnight Slate" aria-label="Midnight Slate theme" style="background:linear-gradient(135deg,#1b1c20 55%,#d4a359 55%);"></button>
+            <button type="button" class="swatch" data-theme="moss" title="Moss &amp; Ink" aria-label="Moss and Ink theme" style="background:linear-gradient(135deg,#e8ece4 55%,#15211a 55%);"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Draft/Blackout toggle, Marker Style, Toggles, Undo/Redo, Inspire Me -->
+      <div class="toolbar-row">
+        <div class="toolbar-group">
+          <div class="segmented" role="group" aria-label="View mode">
+            <button type="button" id="btnModeDraft" class="seg-btn active" aria-pressed="true">Draft Mode</button>
+            <button type="button" id="btnModeBlackout" class="seg-btn" aria-pressed="false">Blackout Preview</button>
+          </div>
+
+          <select id="markerStyle" class="select-input" aria-label="Marker style" title="Blackout marker style">
+            <option value="solid">Solid Ink</option>
+            <option value="crosshatch">Crosshatch</option>
+            <option value="mist">Redaction Mist</option>
+          </select>
+
+          <button type="button" id="btnThread" class="btn" aria-pressed="false" title="Draw delicate ink lines connecting kept words">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="5" cy="18" r="2.5"></circle>
+              <circle cx="12" cy="6" r="2.5"></circle>
+              <circle cx="19" cy="16" r="2.5"></circle>
+              <path d="M6.8 16L10.3 8.2M13.6 8.1L17.4 13.8"></path>
+            </svg>
+            Connect Words
+          </button>
+
+          <button type="button" id="btnStripPunct" class="btn btn-active" aria-pressed="true" title="Hide trailing punctuation in extracted poem and quote card">
+            Strip Punctuation
+          </button>
+        </div>
+
+        <div class="toolbar-group">
+          <button type="button" id="btnUndo" class="btn btn-icon" disabled title="Undo (Ctrl/Cmd+Z)" aria-label="Undo">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7v6h6"></path>
+              <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+            </svg>
+          </button>
+          <button type="button" id="btnRedo" class="btn btn-icon" disabled title="Redo (Ctrl/Cmd+Shift+Z)" aria-label="Redo">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 7v6h-6"></path>
+              <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"></path>
+            </svg>
+          </button>
+          <button type="button" id="btnInspire" class="btn btn-accent pulse-hint" title="Generate a tasteful starter blackout poem">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"></path>
+            </svg>
+            Inspire Me
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORKSPACE ==================== -->
+    <main class="workspace">
+      <!-- Left: Book Page Canvas -->
+      <section class="page-card" aria-label="Book page">
+        <div class="hint-bar">
+          <span>Click words to keep them &bull; Switch to <strong>Blackout Preview</strong> to ink out the rest</span>
+          <span class="shortcut-hint">Space: preview &middot; Ctrl+Z: undo</span>
+        </div>
+
+        <div id="paperStage" class="paper-stage mode-draft marker-solid" data-paper="parchment">
+          <div class="paper-header">
+            <span class="paper-book-title" id="paperTitle">The Fall of the House of Usher</span>
+            <span class="paper-book-author" id="paperAuthor">Edgar Allan Poe (1839)</span>
+          </div>
+
+          <div class="paper-body-wrap" id="paperBodyWrap">
+            <svg class="thread-layer" id="threadLayer" aria-hidden="true"></svg>
+            <div class="paper-text" id="paperText"></div>
+          </div>
+
+          <div class="paper-footer">
+            <span id="paperFooterCount">0 words kept</span>
+            <span>APIPI OS &bull; BLACKOUT STUDIO</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Extracted Poem Studio Panel -->
+      <aside class="studio-panel" aria-label="Extracted poem studio">
+        <div class="studio-head">
+          <h2 class="studio-title">Extracted Poem</h2>
+          <div class="milestone-row" id="milestoneRow">
+            <span class="meta-badge" id="wordCountBadge">0 words</span>
+          </div>
+        </div>
+
+        <div class="input-stack">
+          <input id="poemTitleInput" class="text-input" type="text" maxlength="60" placeholder="Optional poem title (e.g., November Study)" aria-label="Poem title" />
+          <input id="poemSigInput" class="text-input" type="text" maxlength="48" placeholder="Optional signature (e.g., — your name)" aria-label="Author signature" />
+        </div>
+
+        <div class="poem-preview-box">
+          <div>
+            <div id="poemPreviewTitle" class="poem-preview-title" style="display:none;"></div>
+            <div id="poemPreviewText" class="poem-empty">Tap evocative words on the page—or hit “Inspire Me”—to reveal your poem here.</div>
+          </div>
+          <div class="poem-attribution">
+            <span id="poemSigPreview" class="poem-sig" style="display:none;"></span>
+            <span id="poemAttribution">after Edgar Allan Poe, The Fall of the House of Usher</span>
+          </div>
+        </div>
+
+        <div class="composer-box" id="composerBox" style="display:none;">
+          <div class="composer-label">
+            <span>Shape Stanzas (tap ↵ for line break)</span>
+            <button type="button" id="btnClearBreaks" class="btn btn-ghost" style="padding:2px 6px;min-height:20px;font-size:10px;">Clear breaks</button>
+          </div>
+          <div class="chip-stream" id="chipStream"></div>
+        </div>
+
+        <div class="export-grid">
+          <button type="button" id="btnCopyPoem" class="btn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copy Poem
+          </button>
+          <button type="button" id="btnSaveShelf" class="btn btn-accent">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            Save to Shelf
+          </button>
+          <button type="button" id="btnDlBlackout" class="btn btn-solid span-2">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download Blackout PNG
+          </button>
+          <button type="button" id="btnDlCard" class="btn span-2">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            Download Poem Card PNG
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ==================== CUSTOM TEXT MODAL ==================== -->
+  <div id="customModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="customModalTitle">Paste Custom Text</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="customModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div>
+        <label class="field-label" for="customTitle">Title (optional)</label>
+        <input id="customTitle" class="text-input" type="text" placeholder="e.g., Seminar Excerpt" />
+      </div>
+      <div>
+        <label class="field-label" for="customAuthor">Author / Source (optional)</label>
+        <input id="customAuthor" class="text-input" type="text" placeholder="e.g., Virginia Woolf (1929)" />
+      </div>
+      <div>
+        <label class="field-label" for="customBody">Excerpt Text</label>
+        <textarea id="customBody" class="textarea-input" rows="7" placeholder="Paste any novel excerpt, essay paragraph, or class reading here..."></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn" data-close="customModal">Cancel</button>
+        <button type="button" class="btn btn-solid" id="btnLoadCustom">Load onto Page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SAVED DRAFTS SHELF MODAL ==================== -->
+  <div id="shelfModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="shelfModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="shelfModalTitle">Saved Drafts Shelf</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="shelfModal" aria-label="Close shelf">&times;</button>
+      </div>
+      <div id="shelfList" class="draft-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== IMAGE PREVIEW FALLBACK MODAL ==================== -->
+  <div id="imgModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="imgModalTitle">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="imgModalTitle">Export Preview</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="imgModal" aria-label="Close preview">&times;</button>
+      </div>
+      <p style="margin:0;font-size:12px;color:var(--text-secondary);">
+        Your browser or Notion iframe may preview the image here. Right-click or long-press the image to save it directly.
+      </p>
+      <div class="preview-img-wrap">
+        <img id="exportPreviewImg" alt="Exported blackout poem PNG" />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn" data-close="imgModal">Close</button>
+        <a id="exportDirectLink" class="btn btn-solid" download="apipi-blackout-poem.png" style="text-decoration:none;">Save PNG</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. Classic Public Domain Passages (Exact Verbatim)
+      ===================================================================== */
+      const PASSAGES = [
+        {
+          id: "usher",
+          title: "The Fall of the House of Usher",
+          author: "Edgar Allan Poe",
+          year: "1839",
+          text: "During the whole of a dull, dark, and soundless day in the autumn of the year, when the clouds hung oppressively low in the heavens, I had been passing alone, on horseback, through a singularly dreary tract of country; and at length found myself, as the shades of the evening drew on, within view of the melancholy House of Usher. I know not how it was—but, with the first glimpse of the building, a sense of insufferable gloom pervaded my spirit."
+        },
+        {
+          id: "frankenstein",
+          title: "Frankenstein",
+          author: "Mary Shelley",
+          year: "1818",
+          text: "It was on a dreary night of November that I beheld the accomplishment of my toils. With an anxiety that almost amounted to agony, I collected the instruments of life around me, that I might infuse a spark of being into the lifeless thing that lay at my feet. It was already one in the morning; the rain pattered dismally against the panes, and my candle was nearly burnt out, when, by the glimmer of the half-extinguished light, I saw the dull yellow eye of the creature open; it breathed hard, and a convulsive motion agitated its limbs."
+        },
+        {
+          id: "jane-eyre",
+          title: "Jane Eyre",
+          author: "Charlotte Brontë",
+          year: "1847",
+          text: "There was no possibility of taking a walk that day. We had been wandering, indeed, in the leafless shrubbery an hour in the morning; but since dinner the cold winter wind had brought with it clouds so sombre, and a rain so penetrating, that further out-door exercise was now out of the question."
+        },
+        {
+          id: "dorian-gray",
+          title: "The Picture of Dorian Gray",
+          author: "Oscar Wilde",
+          year: "1890",
+          text: "The studio was filled with the rich odour of roses, and when the light summer wind stirred amidst the trees of the garden, there came through the open door the heavy scent of the lilac, or the more delicate perfume of the pink-flowering thorn. From the corner of the divan of Persian saddle-bags on which he was lying, smoking, as was his custom, innumerable cigarettes, Lord Henry Wotton could just catch the gleam of the honey-sweet and honey-coloured blossoms of a laburnum."
+        },
+        {
+          id: "moby-dick",
+          title: "Moby-Dick",
+          author: "Herman Melville",
+          year: "1851",
+          text: "Call me Ishmael. Some years ago—never mind how long precisely—having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world. It is a way I have of driving off the spleen and regulating the circulation. Whenever I find myself growing grim about the mouth; whenever it is a damp, drizzly November in my soul; whenever I find myself involuntarily pausing before coffin warehouses, and bringing up the rear of every funeral I meet; then, I account it high time to get to sea as soon as I can."
+        },
+        {
+          id: "road-not-taken",
+          title: "The Road Not Taken",
+          author: "Robert Frost",
+          year: "1916",
+          text: "Two roads diverged in a yellow wood,\nAnd sorry I could not travel both\nAnd be one traveler, long I stood\nAnd looked down one as far as I could\nTo where it bent in the undergrowth;\n\nThen took the other, as just as fair,\nAnd having perhaps the better claim,\nBecause it was grassy and wanted wear;\nThough as for that the passing there\nHad worn them really about the same,\n\nAnd both that morning equally lay\nIn leaves no step had trodden black."
+        }
+      ];
+
+      /* Paper theme color specs reused for Canvas PNG exports */
+      const PAPER_THEMES = {
+        parchment: {
+          bg: "#f4efe6", text: "#1f1c18", ink: "#121212", inkAlt: "#2e2a25",
+          inkMist: "rgba(18,18,18,0.80)", keptBg: "rgba(212,163,89,0.30)",
+          keptRing: "rgba(176,124,44,0.62)", thread: "rgba(168,114,34,0.72)",
+          meta: "rgba(31,28,24,0.58)", rule: "rgba(31,28,24,0.16)",
+          grain: "rgba(31,28,24,0.032)", accent: "#9e6f28"
+        },
+        ivory: {
+          bg: "#fbfaf7", text: "#18181b", ink: "#111827", inkAlt: "#2a3448",
+          inkMist: "rgba(17,24,39,0.78)", keptBg: "rgba(59,130,246,0.16)",
+          keptRing: "rgba(37,99,235,0.48)", thread: "rgba(37,99,235,0.62)",
+          meta: "rgba(24,24,27,0.56)", rule: "rgba(24,24,27,0.14)",
+          grain: "rgba(24,24,27,0.025)", accent: "#1d4ed8"
+        },
+        midnight: {
+          bg: "#1b1c20", text: "#e6e2d8", ink: "#050507", inkAlt: "#161820",
+          inkMist: "rgba(5,5,7,0.84)", keptBg: "rgba(212,163,89,0.22)",
+          keptRing: "rgba(212,163,89,0.68)", thread: "rgba(212,163,89,0.75)",
+          meta: "rgba(230,226,216,0.58)", rule: "rgba(230,226,216,0.15)",
+          grain: "rgba(255,255,255,0.022)", accent: "#d4a359"
+        },
+        moss: {
+          bg: "#e8ece4", text: "#1c2620", ink: "#15211a", inkAlt: "#293c31",
+          inkMist: "rgba(21,33,26,0.82)", keptBg: "rgba(114,148,120,0.26)",
+          keptRing: "rgba(66,102,74,0.54)", thread: "rgba(54,92,63,0.72)",
+          meta: "rgba(28,38,32,0.58)", rule: "rgba(28,38,32,0.16)",
+          grain: "rgba(28,38,32,0.032)", accent: "#355c3e"
+        }
+      };
+
+      const STOPWORDS = new Set([
+        "a", "an", "and", "are", "as", "at", "be", "been", "being", "but", "by",
+        "for", "from", "had", "has", "have", "he", "her", "him", "his", "how",
+        "i", "if", "in", "into", "is", "it", "its", "may", "me", "my", "no",
+        "nor", "not", "of", "on", "or", "our", "she", "so", "some", "such",
+        "that", "the", "their", "them", "then", "there", "these", "they", "this",
+        "those", "though", "through", "to", "too", "up", "was", "we", "were",
+        "what", "when", "where", "which", "while", "who", "will", "with", "would"
+      ]);
+
+      /* =====================================================================
+         2. Safe Storage (localStorage with automatic in-memory fallback)
+      ===================================================================== */
+      const STORAGE_KEY = "apipi_blackout_drafts_v1";
+      let memoryDrafts = [];
+
+      function loadDrafts() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return memoryDrafts;
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return memoryDrafts;
+        }
+      }
+
+      function saveDraftsList(list) {
+        memoryDrafts = list;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          // Sandboxed iframe: keep silently in memory
+        }
+      }
+
+      /* =====================================================================
+         3. Web Audio Subtle Marker/Click FX (OFF by default)
+      ===================================================================== */
+      let audioCtx = null;
+
+      function playClick(kept) {
+        if (!state.soundOn) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = kept ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(kept ? 520 : 210, now);
+          osc.frequency.exponentialRampToValueAtTime(kept ? 740 : 120, now + 0.045);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.065);
+        } catch (e) {
+          // Ignore audio errors gracefully
+        }
+      }
+
+      /* =====================================================================
+         4. Application State
+      ===================================================================== */
+      const state = {
+        passage: PASSAGES[0],
+        lines: [],        // Array of token arrays: { type: 'word'|'sep', text: string, idx: number|null }
+        words: [],        // Flat list of clickable word tokens in reading order
+        kept: new Set(),  // Set of kept word indices
+        breaks: new Set(),// Set of word indices AFTER which a manual line break occurs
+        history: [],      // Undo stack of Set snapshots
+        future: [],       // Redo stack of Set snapshots
+        theme: "parchment",
+        viewMode: "draft", // 'draft' | 'blackout'
+        markerStyle: "solid", // 'solid' | 'crosshatch' | 'mist'
+        connectWords: false,
+        stripPunct: true,
+        soundOn: false,
+        poemTitle: "",
+        poemSig: ""
+      };
+
+      /* =====================================================================
+         5. DOM References
+      ===================================================================== */
+      const elPassageSelect = document.getElementById("passageSelect");
+      const elBtnCustomText = document.getElementById("btnCustomText");
+      const elBtnSound = document.getElementById("btnSound");
+      const elSoundIconOff = document.getElementById("soundIconOff");
+      const elSoundIconOn = document.getElementById("soundIconOn");
+      const elBtnOpenShelf = document.getElementById("btnOpenShelf");
+      const elShelfCount = document.getElementById("shelfCount");
+      const elBtnReset = document.getElementById("btnReset");
+      const elBtnModeDraft = document.getElementById("btnModeDraft");
+      const elBtnModeBlackout = document.getElementById("btnModeBlackout");
+      const elMarkerStyle = document.getElementById("markerStyle");
+      const elBtnThread = document.getElementById("btnThread");
+      const elBtnStripPunct = document.getElementById("btnStripPunct");
+      const elBtnUndo = document.getElementById("btnUndo");
+      const elBtnRedo = document.getElementById("btnRedo");
+      const elBtnInspire = document.getElementById("btnInspire");
+      const elPaperStage = document.getElementById("paperStage");
+      const elPaperTitle = document.getElementById("paperTitle");
+      const elPaperAuthor = document.getElementById("paperAuthor");
+      const elPaperBodyWrap = document.getElementById("paperBodyWrap");
+      const elThreadLayer = document.getElementById("threadLayer");
+      const elPaperText = document.getElementById("paperText");
+      const elPaperFooterCount = document.getElementById("paperFooterCount");
+      const elMilestoneRow = document.getElementById("milestoneRow");
+      const elPoemTitleInput = document.getElementById("poemTitleInput");
+      const elPoemSigInput = document.getElementById("poemSigInput");
+      const elPoemPreviewTitle = document.getElementById("poemPreviewTitle");
+      const elPoemPreviewText = document.getElementById("poemPreviewText");
+      const elPoemSigPreview = document.getElementById("poemSigPreview");
+      const elPoemAttribution = document.getElementById("poemAttribution");
+      const elComposerBox = document.getElementById("composerBox");
+      const elChipStream = document.getElementById("chipStream");
+      const elBtnClearBreaks = document.getElementById("btnClearBreaks");
+      const elBtnCopyPoem = document.getElementById("btnCopyPoem");
+      const elBtnSaveShelf = document.getElementById("btnSaveShelf");
+      const elBtnDlBlackout = document.getElementById("btnDlBlackout");
+      const elBtnDlCard = document.getElementById("btnDlCard");
+      const elToast = document.getElementById("toast");
+
+      // Modals
+      const elCustomModal = document.getElementById("customModal");
+      const elCustomTitle = document.getElementById("customTitle");
+      const elCustomAuthor = document.getElementById("customAuthor");
+      const elCustomBody = document.getElementById("customBody");
+      const elBtnLoadCustom = document.getElementById("btnLoadCustom");
+      const elShelfModal = document.getElementById("shelfModal");
+      const elShelfList = document.getElementById("shelfList");
+      const elImgModal = document.getElementById("imgModal");
+      const elExportPreviewImg = document.getElementById("exportPreviewImg");
+      const elExportDirectLink = document.getElementById("exportDirectLink");
+
+      let wordElements = []; // DOM span refs indexed by word.idx
+      let toastTimer = null;
+
+      /* =====================================================================
+         6. Smart Tokenization (Preserves Line Breaks, Em-Dashes & Quotes)
+      ===================================================================== */
+      function tokenizePassage(text) {
+        const rawLines = text.replace(/\r\n/g, "\n").split("\n");
+        const lines = [];
+        const words = [];
+        let wordIdx = 0;
+
+        rawLines.forEach((rawLine) => {
+          const trimmed = rawLine.trim();
+          if (!trimmed) {
+            lines.push([]); // stanza gap
+            return;
+          }
+          // Split around whitespace and em-dashes / en-dashes so "was—but" becomes clickable words
+          const parts = trimmed.split(/(\s+|—|–)/);
+          const lineTokens = [];
+          parts.forEach((part) => {
+            if (!part || /^\s+$/.test(part)) return;
+            if (part === "—" || part === "–") {
+              lineTokens.push({ type: "sep", text: part, idx: null });
+              return;
+            }
+            // Check if token contains any alphanumeric letter
+            if (/[A-Za-zÀ-ÖØ-öø-ÿ0-9]/.test(part)) {
+              const token = { type: "word", text: part, idx: wordIdx };
+              words.push(token);
+              lineTokens.push(token);
+              wordIdx++;
+            } else {
+              lineTokens.push({ type: "sep", text: part, idx: null });
+            }
+          });
+          lines.push(lineTokens);
+        });
+
+        return { lines, words };
+      }
+
+      /* Strip leading/trailing punctuation while preserving internal apostrophes/hyphens */
+      function cleanWord(raw) {
+        if (!state.stripPunct) return raw;
+        return raw
+          .replace(/^[^A-Za-zÀ-ÖØ-öø-ÿ0-9]+/, "")
+          .replace(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9]+$/, "") || raw;
+      }
+
+      function normalizeForStopword(raw) {
+        return raw.toLowerCase().replace(/[^a-z']/g, "");
+      }
+
+      function getAttributionLine(passage) {
+        const title = passage.title ? passage.title : "Untitled Excerpt";
+        const author = passage.author ? passage.author : "Unknown Author";
+        return `after ${author}, ${title}`;
+      }
+
+      /* =====================================================================
+         7. History (Undo / Redo)
+      ===================================================================== */
+      function pushHistory() {
+        state.history.push(new Set(state.kept));
+        if (state.history.length > 80) state.history.shift();
+        state.future = [];
+        updateUndoRedoButtons();
+      }
+
+      function undo() {
+        if (!state.history.length) return;
+        state.future.push(new Set(state.kept));
+        state.kept = state.history.pop();
+        pruneBreaks();
+        syncSelectionUI();
+        updateUndoRedoButtons();
+      }
+
+      function redo() {
+        if (!state.future.length) return;
+        state.history.push(new Set(state.kept));
+        state.kept = state.future.pop();
+        pruneBreaks();
+        syncSelectionUI();
+        updateUndoRedoButtons();
+      }
+
+      function updateUndoRedoButtons() {
+        elBtnUndo.disabled = state.history.length === 0;
+        elBtnRedo.disabled = state.future.length === 0;
+      }
+
+      function pruneBreaks() {
+        for (const idx of Array.from(state.breaks)) {
+          if (!state.kept.has(idx)) state.breaks.delete(idx);
+        }
+      }
+
+      /* =====================================================================
+         8. Rendering: Book Page, Thread SVG, Extracted Poem & Composer Chips
+      ===================================================================== */
+      function populatePassageDropdown() {
+        elPassageSelect.innerHTML = "";
+        PASSAGES.forEach((p) => {
+          const opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = `${p.title} — ${p.author}`;
+          elPassageSelect.appendChild(opt);
+        });
+      }
+
+      function loadPassage(passageObj, options = {}) {
+        state.passage = passageObj;
+        const { lines, words } = tokenizePassage(passageObj.text);
+        state.lines = lines;
+        state.words = words;
+        state.kept = options.kept ? new Set(options.kept.filter((i) => i < words.length)) : new Set();
+        state.breaks = options.breaks ? new Set(options.breaks.filter((i) => state.kept.has(i))) : new Set();
+        state.history = [];
+        state.future = [];
+        updateUndoRedoButtons();
+
+        if (typeof options.poemTitle === "string") {
+          state.poemTitle = options.poemTitle;
+          elPoemTitleInput.value = options.poemTitle;
+        }
+        if (typeof options.poemSig === "string") {
+          state.poemSig = options.poemSig;
+          elPoemSigInput.value = options.poemSig;
+        }
+
+        elPaperTitle.textContent = passageObj.title || "Untitled Excerpt";
+        elPaperAuthor.textContent = passageObj.year
+          ? `${passageObj.author || "Unknown"} (${passageObj.year})`
+          : (passageObj.author || "Custom Source");
+
+        // Render DOM tokens
+        elPaperText.innerHTML = "";
+        wordElements = new Array(words.length);
+
+        lines.forEach((lineTokens) => {
+          const lineEl = document.createElement("span");
+          if (lineTokens.length === 0) {
+            lineEl.className = "paper-line stanza-gap";
+            elPaperText.appendChild(lineEl);
+            return;
+          }
+          lineEl.className = "paper-line";
+          lineTokens.forEach((tok, i) => {
+            if (tok.type === "word") {
+              const span = document.createElement("span");
+              span.className = "word";
+              span.textContent = tok.text;
+              span.dataset.idx = String(tok.idx);
+              span.setAttribute("role", "button");
+              span.setAttribute("tabindex", "0");
+              span.setAttribute("aria-pressed", "false");
+              span.addEventListener("click", () => toggleWord(tok.idx));
+              span.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  toggleWord(tok.idx);
+                }
+              });
+              wordElements[tok.idx] = span;
+              lineEl.appendChild(span);
+            } else {
+              const sep = document.createElement("span");
+              sep.className = "sep";
+              sep.textContent = tok.text;
+              lineEl.appendChild(sep);
+            }
+            if (i < lineTokens.length - 1) {
+              lineEl.appendChild(document.createTextNode(" "));
+            }
+          });
+          elPaperText.appendChild(lineEl);
+        });
+
+        syncSelectionUI();
+      }
+
+      function toggleWord(idx) {
+        pushHistory();
+        let added = false;
+        if (state.kept.has(idx)) {
+          state.kept.delete(idx);
+          state.breaks.delete(idx);
+        } else {
+          state.kept.add(idx);
+          added = true;
+        }
+        elBtnInspire.classList.remove("pulse-hint");
+        playClick(added);
+        syncSelectionUI();
+      }
+
+      function getSortedKeptIndices() {
+        return Array.from(state.kept).sort((a, b) => a - b);
+      }
+
+      function getPoemLinesArray() {
+        const sorted = getSortedKeptIndices();
+        if (!sorted.length) return [];
+        const lines = [];
+        let current = [];
+        sorted.forEach((idx, i) => {
+          current.push(cleanWord(state.words[idx].text));
+          if (state.breaks.has(idx) && i < sorted.length - 1) {
+            lines.push(current.join(" "));
+            current = [];
+          }
+        });
+        if (current.length) lines.push(current.join(" "));
+        return lines;
+      }
+
+      function syncSelectionUI() {
+        const sorted = getSortedKeptIndices();
+
+        // Update word DOM classes
+        wordElements.forEach((el, idx) => {
+          if (!el) return;
+          const isKept = state.kept.has(idx);
+          el.classList.toggle("kept", isKept);
+          el.setAttribute("aria-pressed", isKept ? "true" : "false");
+        });
+
+        // Update counters & milestone pills
+        const count = sorted.length;
+        elPaperFooterCount.textContent = `${count} ${count === 1 ? "word" : "words"} kept`;
+        elMilestoneRow.innerHTML = "";
+        const countBadge = document.createElement("span");
+        countBadge.className = "meta-badge";
+        countBadge.textContent = `${count} ${count === 1 ? "word" : "words"}`;
+        elMilestoneRow.appendChild(countBadge);
+
+        if (count > 0 && count <= 8) {
+          elMilestoneRow.appendChild(makeMilestone("Minimalist · ≤8"));
+        } else if (count >= 6 && count <= 12) {
+          elMilestoneRow.appendChild(makeMilestone("Micro-Poem · 6–12"));
+        } else if (count > 12 && count <= 17) {
+          elMilestoneRow.appendChild(makeMilestone("Haiku Vibe · ≤17"));
+        } else if (count >= 18) {
+          elMilestoneRow.appendChild(makeMilestone("Lyric · 18+"));
+        }
+
+        // Poem preview title & signature
+        if (state.poemTitle.trim()) {
+          elPoemPreviewTitle.textContent = state.poemTitle.trim();
+          elPoemPreviewTitle.style.display = "block";
+        } else {
+          elPoemPreviewTitle.style.display = "none";
+        }
+
+        if (state.poemSig.trim()) {
+          elPoemSigPreview.textContent = state.poemSig.trim();
+          elPoemSigPreview.style.display = "block";
+        } else {
+          elPoemSigPreview.style.display = "none";
+        }
+
+        elPoemAttribution.textContent = getAttributionLine(state.passage);
+
+        // Poem preview text
+        const lines = getPoemLinesArray();
+        if (!lines.length) {
+          elPoemPreviewText.className = "poem-empty";
+          elPoemPreviewText.textContent = "Tap evocative words on the page—or hit “Inspire Me”—to reveal your poem here.";
+          elComposerBox.style.display = "none";
+        } else {
+          elPoemPreviewText.className = "poem-preview-text";
+          elPoemPreviewText.textContent = lines.join("\n");
+          elComposerBox.style.display = "flex";
+          renderBreakComposer(sorted);
+        }
+
+        // Recalculate SVG thread overlay
+        requestAnimationFrame(drawThreadLines);
+      }
+
+      function makeMilestone(text) {
+        const span = document.createElement("span");
+        span.className = "meta-badge milestone";
+        span.textContent = text;
+        return span;
+      }
+
+      function renderBreakComposer(sorted) {
+        elChipStream.innerHTML = "";
+        sorted.forEach((idx, i) => {
+          const chip = document.createElement("span");
+          chip.className = "poem-chip";
+          chip.textContent = cleanWord(state.words[idx].text);
+          elChipStream.appendChild(chip);
+
+          if (i < sorted.length - 1) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const active = state.breaks.has(idx);
+            btn.className = "break-toggle" + (active ? " active" : "");
+            btn.textContent = "↵";
+            btn.title = active ? "Remove line break" : "Insert line break";
+            btn.setAttribute("aria-label", active ? "Remove line break" : "Insert line break");
+            btn.addEventListener("click", () => {
+              if (state.breaks.has(idx)) state.breaks.delete(idx);
+              else state.breaks.add(idx);
+              syncSelectionUI();
+            });
+            elChipStream.appendChild(btn);
+            if (active) {
+              const nl = document.createElement("span");
+              nl.className = "chip-break-nl";
+              elChipStream.appendChild(nl);
+            }
+          }
+        });
+      }
+
+      /* Dynamic SVG connecting thread curves */
+      function drawThreadLines() {
+        elThreadLayer.innerHTML = "";
+        if (!state.connectWords) return;
+        const sorted = getSortedKeptIndices();
+        if (sorted.length < 2) return;
+
+        const wrapRect = elPaperBodyWrap.getBoundingClientRect();
+        if (!wrapRect.width || !wrapRect.height) return;
+
+        const points = sorted
+          .map((idx) => wordElements[idx])
+          .filter(Boolean)
+          .map((el) => {
+            const r = el.getBoundingClientRect();
+            return {
+              x: r.left - wrapRect.left + r.width / 2,
+              y: r.top - wrapRect.top + r.height / 2
+            };
+          });
+
+        if (points.length < 2) return;
+
+        elThreadLayer.setAttribute("viewBox", `0 0 ${wrapRect.width} ${wrapRect.height}`);
+        const threadColor = getComputedStyle(elPaperStage).getPropertyValue("--paper-thread").trim() || "rgba(168,114,34,0.7)";
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+        for (let i = 1; i < points.length; i++) {
+          const prev = points[i - 1];
+          const curr = points[i];
+          const midX = (prev.x + curr.x) / 2;
+          const midY = (prev.y + curr.y) / 2;
+          const curveLift = Math.abs(curr.y - prev.y) < 10 ? -10 : 8;
+          d += ` Q ${midX.toFixed(1)} ${(midY + curveLift).toFixed(1)} ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+        }
+        path.setAttribute("d", d);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", threadColor);
+        path.setAttribute("stroke-width", "1.4");
+        path.setAttribute("stroke-linecap", "round");
+        path.setAttribute("stroke-dasharray", "3 3.5");
+        elThreadLayer.appendChild(path);
+
+        points.forEach((pt) => {
+          const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          dot.setAttribute("cx", pt.x.toFixed(1));
+          dot.setAttribute("cy", pt.y.toFixed(1));
+          dot.setAttribute("r", "2.6");
+          dot.setAttribute("fill", threadColor);
+          elThreadLayer.appendChild(dot);
+        });
+      }
+
+      /* =====================================================================
+         9. "Inspire Me" Starter Generator
+      ===================================================================== */
+      function inspireMe() {
+        const candidates = state.words
+          .filter((w) => {
+            const norm = normalizeForStopword(w.text);
+            return norm.length >= 4 && !STOPWORDS.has(norm);
+          })
+          .map((w) => w.idx);
+
+        if (candidates.length < 3) {
+          showToast("Passage is too short to auto-pick.");
+          return;
+        }
+
+        pushHistory();
+        const targetCount = Math.min(candidates.length, 6 + Math.floor(Math.random() * 5)); // 6–10 evocative words
+        const chosen = new Set();
+        const bucketSize = Math.max(1, Math.floor(candidates.length / targetCount));
+
+        for (let b = 0; b < targetCount; b++) {
+          const start = b * bucketSize;
+          const end = b === targetCount - 1 ? candidates.length : Math.min(candidates.length, start + bucketSize);
+          if (start >= end) continue;
+          const pick = candidates[start + Math.floor(Math.random() * (end - start))];
+          chosen.add(pick);
+        }
+
+        state.kept = chosen;
+        state.breaks = new Set();
+        // Add 1–2 gentle line breaks for instant poem shape
+        const sorted = getSortedKeptIndices();
+        if (sorted.length >= 6) {
+          state.breaks.add(sorted[Math.floor(sorted.length / 2) - 1]);
+        }
+        elBtnInspire.classList.remove("pulse-hint");
+        playClick(true);
+        syncSelectionUI();
+        showToast("Starter poem ready — click any word to remix!");
+      }
+
+      /* =====================================================================
+         10. View Controls & Theme Switchers
+      ===================================================================== */
+      function setViewMode(mode) {
+        state.viewMode = mode;
+        const isBlackout = mode === "blackout";
+        elPaperStage.classList.toggle("mode-draft", !isBlackout);
+        elPaperStage.classList.toggle("mode-blackout", isBlackout);
+        elBtnModeDraft.classList.toggle("active", !isBlackout);
+        elBtnModeDraft.setAttribute("aria-pressed", String(!isBlackout));
+        elBtnModeBlackout.classList.toggle("active", isBlackout);
+        elBtnModeBlackout.classList.toggle("is-blackout", isBlackout);
+        elBtnModeBlackout.setAttribute("aria-pressed", String(isBlackout));
+        requestAnimationFrame(drawThreadLines);
+      }
+
+      function setTheme(themeName) {
+        if (!PAPER_THEMES[themeName]) return;
+        state.theme = themeName;
+        elPaperStage.setAttribute("data-paper", themeName);
+        document.querySelectorAll(".swatch").forEach((sw) => {
+          sw.classList.toggle("active", sw.dataset.theme === themeName);
+        });
+        requestAnimationFrame(drawThreadLines);
+      }
+
+      function setMarkerStyle(style) {
+        state.markerStyle = style;
+        elPaperStage.classList.remove("marker-solid", "marker-crosshatch", "marker-mist");
+        elPaperStage.classList.add(`marker-${style}`);
+      }
+
+      /* =====================================================================
+         11. Copy Poem (with sandboxed iframe fallback)
+      ===================================================================== */
+      function copyPoem() {
+        const lines = getPoemLinesArray();
+        if (!lines.length) {
+          showToast("Select at least one word first.");
+          return;
+        }
+        const parts = [];
+        if (state.poemTitle.trim()) parts.push(state.poemTitle.trim(), "");
+        parts.push(lines.join("\n"));
+        parts.push("");
+        if (state.poemSig.trim()) parts.push(state.poemSig.trim());
+        parts.push(getAttributionLine(state.passage));
+        const output = parts.join("\n");
+
+        const fallback = () => {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = output;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast("Copied poem to clipboard!");
+          } catch (e) {
+            showToast("Copy blocked in this iframe.");
+          }
+        };
+
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(output).then(
+              () => showToast("Copied poem to clipboard!"),
+              fallback
+            );
+          } else {
+            fallback();
+          }
+        } catch (e) {
+          fallback();
+        }
+      }
+
+      /* =====================================================================
+         12. Canvas PNG Exports (High-DPI Blackout Page & Vertical Quote Card)
+      ===================================================================== */
+      function triggerPngExport(canvas, filename, titleLabel) {
+        let dataUrl = "";
+        try {
+          dataUrl = canvas.toDataURL("image/png");
+        } catch (e) {
+          showToast("Export failed on this browser.");
+          return;
+        }
+
+        // Attempt automatic download
+        try {
+          const a = document.createElement("a");
+          a.href = dataUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        } catch (e) {
+          // Will still show preview modal below
+        }
+
+        // Also offer preview modal so iframe users can always right-click / long-press save
+        elImgModal.querySelector(".modal-title").textContent = titleLabel;
+        elExportPreviewImg.src = dataUrl;
+        elExportDirectLink.href = dataUrl;
+        elExportDirectLink.download = filename;
+        elImgModal.classList.add("open");
+      }
+
+      function drawPaperGrain(ctx, w, h, color) {
+        ctx.fillStyle = color;
+        for (let y = 8; y < h; y += 16) {
+          for (let x = (y % 32 === 0 ? 4 : 12); x < w; x += 18) {
+            ctx.fillRect(x, y, 1.5, 1.5);
+          }
+        }
+      }
+
+      function drawBlackoutBlock(ctx, x, y, w, h, pal, style) {
+        ctx.save();
+        if (style === "solid") {
+          ctx.fillStyle = pal.ink;
+          roundRect(ctx, x - 2, y + 2, w + 4, h - 4, 3);
+          ctx.fill();
+        } else if (style === "crosshatch") {
+          ctx.fillStyle = pal.ink;
+          roundRect(ctx, x - 1.5, y + 2, w + 3, h - 4, 2);
+          ctx.fill();
+          ctx.clip();
+          ctx.strokeStyle = pal.inkAlt;
+          ctx.lineWidth = 2;
+          for (let lx = x - h; lx < x + w + h; lx += 6) {
+            ctx.beginPath();
+            ctx.moveTo(lx, y);
+            ctx.lineTo(lx + h, y + h);
+            ctx.stroke();
+          }
+        } else {
+          ctx.fillStyle = pal.inkMist;
+          roundRect(ctx, x - 1.5, y + 2, w + 3, h - 4, 4);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function exportBlackoutPng() {
+        const pal = PAPER_THEMES[state.theme];
+        const scale = 2;
+        const W = 900;
+        const padX = 68;
+        const maxTextW = W - padX * 2;
+        const fontSize = 24;
+        const lineH = 48;
+        const fontSpec = `${fontSize}px "Iowan Old Style", "Palatino Linotype", Georgia, serif`;
+
+        // Pre-measure lines with exact wrapping
+        const measureCanvas = document.createElement("canvas");
+        const mctx = measureCanvas.getContext("2d");
+        mctx.font = fontSpec;
+
+        const visualLines = [];
+        state.lines.forEach((lineTokens) => {
+          if (lineTokens.length === 0) {
+            visualLines.push({ gap: true });
+            return;
+          }
+          let row = [];
+          let curX = 0;
+          lineTokens.forEach((tok, i) => {
+            const w = mctx.measureText(tok.text).width + (tok.type === "word" ? 4 : 1);
+            const spaceW = i < lineTokens.length - 1 ? 8 : 0;
+            if (curX + w > maxTextW && row.length > 0) {
+              visualLines.push({ tokens: row });
+              row = [];
+              curX = 0;
+            }
+            row.push({ ...tok, x: curX, w });
+            curX += w + spaceW;
+          });
+          if (row.length) visualLines.push({ tokens: row });
+        });
+
+        const headerH = 112;
+        const bodyH = visualLines.reduce((acc, l) => acc + (l.gap ? 22 : lineH), 0);
+        const footerH = 110;
+        const H = headerH + bodyH + footerH;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = W * scale;
+        canvas.height = H * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(scale, scale);
+
+        // Background + subtle grain
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, W, H);
+        drawPaperGrain(ctx, W, H, pal.grain);
+
+        // Header
+        ctx.fillStyle = pal.meta;
+        ctx.font = 'italic 16px "Iowan Old Style", Georgia, serif';
+        ctx.fillText(state.passage.title || "Untitled Excerpt", padX, 60);
+        ctx.textAlign = "right";
+        ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
+        const authorTxt = state.passage.year
+          ? `${state.passage.author} (${state.passage.year})`.toUpperCase()
+          : (state.passage.author || "CUSTOM SOURCE").toUpperCase();
+        ctx.fillText(authorTxt, W - padX, 60);
+        ctx.textAlign = "left";
+
+        ctx.strokeStyle = pal.rule;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, 78);
+        ctx.lineTo(W - padX, 78);
+        ctx.stroke();
+
+        // Draw blackout blocks first & collect kept centers for threads
+        let curY = headerH;
+        const keptCenters = [];
+        const keptToDraw = [];
+
+        visualLines.forEach((vl) => {
+          if (vl.gap) {
+            curY += 22;
+            return;
+          }
+          vl.tokens.forEach((tok) => {
+            const drawX = padX + tok.x;
+            const isKept = tok.type === "word" && state.kept.has(tok.idx);
+            if (isKept) {
+              keptCenters.push({ idx: tok.idx, x: drawX + tok.w / 2, y: curY + 14 });
+              keptToDraw.push({ text: tok.text, x: drawX, y: curY, w: tok.w });
+            } else {
+              drawBlackoutBlock(ctx, drawX, curY - 12, tok.w, 34, pal, state.markerStyle);
+            }
+          });
+          curY += lineH;
+        });
+
+        // Optional connecting thread lines
+        if (state.connectWords && keptCenters.length >= 2) {
+          keptCenters.sort((a, b) => a.idx - b.idx);
+          ctx.save();
+          ctx.strokeStyle = pal.thread;
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(keptCenters[0].x, keptCenters[0].y);
+          for (let i = 1; i < keptCenters.length; i++) {
+            const p = keptCenters[i - 1];
+            const c = keptCenters[i];
+            ctx.quadraticCurveTo((p.x + c.x) / 2, (p.y + c.y) / 2 - 8, c.x, c.y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw kept words on top
+        ctx.font = fontSpec;
+        keptToDraw.forEach((kw) => {
+          ctx.fillStyle = pal.keptBg;
+          roundRect(ctx, kw.x - 2, kw.y - 10, kw.w + 4, 32, 3);
+          ctx.fill();
+          ctx.strokeStyle = pal.keptRing;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = pal.text;
+          ctx.fillText(kw.text, kw.x, kw.y + 14);
+        });
+
+        // Bottom hairline + attribution + signature + watermark
+        const footY = H - 72;
+        ctx.strokeStyle = pal.rule;
+        ctx.beginPath();
+        ctx.moveTo(padX, footY);
+        ctx.lineTo(W - padX, footY);
+        ctx.stroke();
+
+        ctx.fillStyle = pal.meta;
+        ctx.font = 'italic 14px "Iowan Old Style", Georgia, serif';
+        ctx.fillText(getAttributionLine(state.passage), padX, footY + 28);
+
+        if (state.poemSig.trim()) {
+          ctx.fillStyle = pal.text;
+          ctx.font = '14px "Iowan Old Style", Georgia, serif';
+          ctx.fillText(state.poemSig.trim(), padX, footY + 50);
+        }
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = pal.meta;
+        ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText("APIPI OS • BLACKOUT POETRY STUDIO", W - padX, footY + 28);
+
+        const safeSlug = (state.poemTitle.trim() || state.passage.id || "poem").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        triggerPngExport(canvas, `apipi-blackout-${safeSlug}.png`, "Blackout Page PNG");
+      }
+
+      function exportPoemCardPng() {
+        const poemLines = getPoemLinesArray();
+        if (!poemLines.length) {
+          showToast("Select at least one word to export a card.");
+          return;
+        }
+        const pal = PAPER_THEMES[state.theme];
+        const W = 1080;
+        const H = 1350;
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        // Paper background + grain
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, W, H);
+        drawPaperGrain(ctx, W, H, pal.grain);
+
+        // Editorial double thin border frame
+        ctx.strokeStyle = pal.rule;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(56, 56, W - 112, H - 112);
+        ctx.lineWidth = 1;
+        ctx.strokeRect(72, 72, W - 144, H - 144);
+
+        // Top subtle studio mark
+        ctx.textAlign = "center";
+        ctx.fillStyle = pal.meta;
+        ctx.font = '16px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText("APIPI OS  •  BLACKOUT POETRY", W / 2, 148);
+
+        // Wrap poem lines comfortably inside editorial column
+        const poemFontSize = poemLines.length > 9 ? 40 : 48;
+        const lineH = poemFontSize * 1.56;
+        ctx.font = `${poemFontSize}px "Iowan Old Style", "Palatino Linotype", Georgia, serif`;
+        const maxW = W - 260;
+        const wrapped = [];
+
+        poemLines.forEach((raw) => {
+          const words = raw.split(" ");
+          let line = "";
+          words.forEach((wd) => {
+            const test = line ? line + " " + wd : wd;
+            if (ctx.measureText(test).width > maxW && line) {
+              wrapped.push(line);
+              line = wd;
+            } else {
+              line = test;
+            }
+          });
+          if (line) wrapped.push(line);
+        });
+
+        const totalTextH = wrapped.length * lineH + (state.poemTitle.trim() ? 92 : 0);
+        let startY = Math.max(290, (H - totalTextH) / 2);
+
+        if (state.poemTitle.trim()) {
+          ctx.fillStyle = pal.accent;
+          ctx.font = 'bold 34px "Iowan Old Style", Georgia, serif';
+          ctx.fillText(state.poemTitle.trim(), W / 2, startY);
+          startY += 72;
+        }
+
+        ctx.fillStyle = pal.text;
+        ctx.font = `${poemFontSize}px "Iowan Old Style", "Palatino Linotype", Georgia, serif`;
+        wrapped.forEach((ln) => {
+          ctx.fillText(ln, W / 2, startY);
+          startY += lineH;
+        });
+
+        // Bottom hairline + signature + attribution
+        const footY = H - 208;
+        ctx.strokeStyle = pal.rule;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 120, footY);
+        ctx.lineTo(W / 2 + 120, footY);
+        ctx.stroke();
+
+        if (state.poemSig.trim()) {
+          ctx.fillStyle = pal.text;
+          ctx.font = '26px "Iowan Old Style", Georgia, serif';
+          ctx.fillText(state.poemSig.trim(), W / 2, footY + 52);
+        }
+
+        ctx.fillStyle = pal.meta;
+        ctx.font = 'italic 24px "Iowan Old Style", Georgia, serif';
+        ctx.fillText(getAttributionLine(state.passage), W / 2, footY + (state.poemSig.trim() ? 94 : 58));
+
+        const safeSlug = (state.poemTitle.trim() || state.passage.id || "card").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        triggerPngExport(canvas, `apipi-poem-card-${safeSlug}.png`, "Poem Quote Card PNG");
+      }
+
+      /* =====================================================================
+         13. Saved Drafts Shelf
+      ===================================================================== */
+      function updateShelfCount() {
+        elShelfCount.textContent = String(loadDrafts().length);
+      }
+
+      function saveCurrentToShelf() {
+        if (state.kept.size === 0) {
+          showToast("Keep at least one word before saving.");
+          return;
+        }
+        const drafts = loadDrafts();
+        const entry = {
+          id: "draft_" + Date.now(),
+          savedAt: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }),
+          passage: {
+            id: state.passage.id,
+            title: state.passage.title,
+            author: state.passage.author,
+            year: state.passage.year || "",
+            text: state.passage.text
+          },
+          kept: getSortedKeptIndices(),
+          breaks: Array.from(state.breaks),
+          poemTitle: state.poemTitle.trim(),
+          poemSig: state.poemSig.trim(),
+          theme: state.theme,
+          excerpt: getPoemLinesArray().join(" / ").slice(0, 72)
+        };
+        drafts.unshift(entry);
+        saveDraftsList(drafts.slice(0, 30));
+        updateShelfCount();
+        showToast("Saved to your Shelf!");
+      }
+
+      function renderShelfModal() {
+        const drafts = loadDrafts();
+        elShelfList.innerHTML = "";
+        if (!drafts.length) {
+          elShelfList.innerHTML = '<p style="margin:12px 0;font-size:13px;color:var(--text-secondary);text-align:center;">Your shelf is empty. Select words and hit <strong>Save to Shelf</strong> to archive your drafts.</p>';
+          return;
+        }
+        drafts.forEach((d) => {
+          const item = document.createElement("div");
+          item.className = "draft-item";
+
+          const meta = document.createElement("div");
+          meta.className = "draft-meta";
+          const title = document.createElement("div");
+          title.className = "draft-name";
+          title.textContent = d.poemTitle || `Untitled — ${d.passage.title}`;
+          const exc = document.createElement("div");
+          exc.className = "draft-excerpt";
+          exc.textContent = d.excerpt || "(no preview)";
+          const sub = document.createElement("div");
+          sub.className = "draft-sub";
+          sub.textContent = `${d.kept.length} words • ${d.theme} • ${d.savedAt}`;
+          meta.append(title, exc, sub);
+
+          const actions = document.createElement("div");
+          actions.className = "draft-actions";
+          const loadBtn = document.createElement("button");
+          loadBtn.type = "button";
+          loadBtn.className = "btn btn-accent";
+          loadBtn.textContent = "Load";
+          loadBtn.addEventListener("click", () => {
+            if (PASSAGES.some((p) => p.id === d.passage.id)) {
+              elPassageSelect.value = d.passage.id;
+            }
+            setTheme(d.theme || "parchment");
+            loadPassage(d.passage, {
+              kept: d.kept,
+              breaks: d.breaks || [],
+              poemTitle: d.poemTitle || "",
+              poemSig: d.poemSig || ""
+            });
+            elShelfModal.classList.remove("open");
+            showToast("Draft loaded!");
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-ghost btn-icon";
+          delBtn.title = "Delete draft";
+          delBtn.style.color = "var(--danger)";
+          delBtn.innerHTML = "&times;";
+          delBtn.addEventListener("click", () => {
+            const next = loadDrafts().filter((x) => x.id !== d.id);
+            saveDraftsList(next);
+            updateShelfCount();
+            renderShelfModal();
+          });
+
+          actions.append(loadBtn, delBtn);
+          item.append(meta, actions);
+          elShelfList.appendChild(item);
+        });
+      }
+
+      /* =====================================================================
+         14. Toast Notification
+      ===================================================================== */
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          elToast.classList.remove("show");
+        }, 2100);
+      }
+
+      /* =====================================================================
+         15. Event Wiring
+      ===================================================================== */
+      elPassageSelect.addEventListener("change", (e) => {
+        const found = PASSAGES.find((p) => p.id === e.target.value);
+        if (found) loadPassage(found, { poemTitle: "", poemSig: state.poemSig });
+      });
+
+      elBtnCustomText.addEventListener("click", () => {
+        elCustomModal.classList.add("open");
+        setTimeout(() => elCustomBody.focus(), 60);
+      });
+
+      elBtnLoadCustom.addEventListener("click", () => {
+        const text = elCustomBody.value.trim();
+        if (!text) {
+          showToast("Please paste some text first.");
+          return;
+        }
+        loadPassage({
+          id: "custom_" + Date.now(),
+          title: elCustomTitle.value.trim() || "Custom Excerpt",
+          author: elCustomAuthor.value.trim() || "Custom Source",
+          year: "",
+          text
+        }, { poemTitle: "", poemSig: state.poemSig });
+        elCustomModal.classList.remove("open");
+        showToast("Custom text loaded onto page.");
+      });
+
+      document.querySelectorAll(".swatch").forEach((sw) => {
+        sw.addEventListener("click", () => setTheme(sw.dataset.theme));
+      });
+
+      elBtnModeDraft.addEventListener("click", () => setViewMode("draft"));
+      elBtnModeBlackout.addEventListener("click", () => setViewMode("blackout"));
+      elMarkerStyle.addEventListener("change", (e) => setMarkerStyle(e.target.value));
+
+      elBtnThread.addEventListener("click", () => {
+        state.connectWords = !state.connectWords;
+        elBtnThread.classList.toggle("btn-active", state.connectWords);
+        elBtnThread.setAttribute("aria-pressed", String(state.connectWords));
+        drawThreadLines();
+      });
+
+      elBtnStripPunct.addEventListener("click", () => {
+        state.stripPunct = !state.stripPunct;
+        elBtnStripPunct.classList.toggle("btn-active", state.stripPunct);
+        elBtnStripPunct.setAttribute("aria-pressed", String(state.stripPunct));
+        syncSelectionUI();
+      });
+
+      elBtnSound.addEventListener("click", () => {
+        state.soundOn = !state.soundOn;
+        elBtnSound.classList.toggle("btn-active", state.soundOn);
+        elSoundIconOff.style.display = state.soundOn ? "none" : "inline-block";
+        elSoundIconOn.style.display = state.soundOn ? "inline-block" : "none";
+        if (state.soundOn) playClick(true);
+      });
+
+      elBtnUndo.addEventListener("click", undo);
+      elBtnRedo.addEventListener("click", redo);
+      elBtnInspire.addEventListener("click", inspireMe);
+
+      elBtnReset.addEventListener("click", () => {
+        if (state.kept.size === 0) return;
+        pushHistory();
+        state.kept.clear();
+        state.breaks.clear();
+        syncSelectionUI();
+        showToast("Page cleared.");
+      });
+
+      elBtnClearBreaks.addEventListener("click", () => {
+        state.breaks.clear();
+        syncSelectionUI();
+      });
+
+      elPoemTitleInput.addEventListener("input", (e) => {
+        state.poemTitle = e.target.value;
+        syncSelectionUI();
+      });
+
+      elPoemSigInput.addEventListener("input", (e) => {
+        state.poemSig = e.target.value;
+        syncSelectionUI();
+      });
+
+      elBtnCopyPoem.addEventListener("click", copyPoem);
+      elBtnSaveShelf.addEventListener("click", saveCurrentToShelf);
+      elBtnDlBlackout.addEventListener("click", exportBlackoutPng);
+      elBtnDlCard.addEventListener("click", exportPoemCardPng);
+
+      elBtnOpenShelf.addEventListener("click", () => {
+        renderShelfModal();
+        elShelfModal.classList.add("open");
+      });
+
+      // Modal close buttons & backdrop click
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-close");
+          document.getElementById(id).classList.remove("open");
+        });
+      });
+
+      [elCustomModal, elShelfModal, elImgModal].forEach((overlay) => {
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) overlay.classList.remove("open");
+        });
+      });
+
+      // Keyboard shortcuts: Ctrl/Cmd+Z undo, Ctrl/Cmd+Shift+Z or Y redo, Space toggles preview
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) || "";
+        const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+        if (e.key === "Escape") {
+          [elCustomModal, elShelfModal, elImgModal].forEach((m) => m.classList.remove("open"));
+          return;
+        }
+        if ((e.ctrlKey || e.metaKey) && !inInput) {
+          const key = e.key.toLowerCase();
+          if (key === "z" && e.shiftKey) {
+            e.preventDefault();
+            redo();
+            return;
+          }
+          if (key === "z") {
+            e.preventDefault();
+            undo();
+            return;
+          }
+          if (key === "y") {
+            e.preventDefault();
+            redo();
+            return;
+          }
+        }
+        if (e.code === "Space" && !inInput && !document.querySelector(".overlay.open")) {
+          e.preventDefault();
+          setViewMode(state.viewMode === "draft" ? "blackout" : "draft");
+        }
+      });
+
+      // Keep SVG threads accurate on resize
+      window.addEventListener("resize", () => {
+        requestAnimationFrame(drawThreadLines);
+      });
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => {
+          requestAnimationFrame(drawThreadLines);
+        });
+        ro.observe(elPaperBodyWrap);
+      }
+
+      /* =====================================================================
+         16. Initial Boot
+      ===================================================================== */
+      populatePassageDropdown();
+      updateShelfCount();
+      loadPassage(PASSAGES[0]);
+    })();
+  </script>
+</body>
+</html>
